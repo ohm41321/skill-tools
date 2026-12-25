@@ -3,11 +3,12 @@
 .ov{--ink:light-dark(#1f4396,#9db8ff);--ink-soft:light-dark(#e9eefb,#1e2946);--mark:light-dark(#ffe27a,#6d5a14);
 --stop:light-dark(#a92d1c,#ff9c88);--stop-soft:light-dark(#fcebe7,#3d211c);--ok:light-dark(#17694a,#7ed6ad);
 --paper:var(--background,light-dark(#fff,#15171c));--text:var(--foreground,light-dark(#1b1d23,#e9eaee));
---sheet:var(--card,light-dark(#f7f8fa,#1d2027));--quiet:var(--muted-foreground,light-dark(#5a5f6b,#a4a9b5));
---line:var(--border,light-dark(#d9dce3,#343842));--round:var(--radius,8px);
+--sheet:color-mix(in srgb,var(--text) 5%,var(--paper));--quiet:var(--muted-foreground,light-dark(#5a5f6b,#a4a9b5));
+--line:color-mix(in srgb,var(--text) 16%,var(--paper));--round:var(--radius,8px);
 color:var(--text);font:400 16px/1.75 "IBM Plex Sans Thai Looped","Sarabun","Thonburi","Leelawadee UI","Noto Sans Thai",
 var(--font-sans,system-ui),sans-serif;overflow-wrap:anywhere}
-html.solo body{margin:0;background:light-dark(#fff,#15171c)}
+html{background:var(--background,light-dark(#fff,#15171c))}
+html.solo body{margin:0}
 html.solo .ov{max-width:980px;margin:0 auto;padding:40px 24px 80px}
 .ov *{box-sizing:border-box}
 .ov h1,.ov h2,.ov h3,.ov .lead,.ov .stamp,.ov .lane{font-family:"Sukhumvit Set","Leelawadee UI","Noto Sans Thai",
@@ -295,7 +296,8 @@ line-height:1.6;padding:.5rem .8rem;border-radius:var(--round);pointer-events:no
 <li>ตรวจทานแล้วโดย AI อีกตัวที่ไม่ได้เขียนหน้านี้</li></ul><p>อยากเข้าใจข้อไหนลึกกว่านี้ พิมพ์ในแชทได้เลย เช่น "อธิบาย R5" หรือ "ทำไมต้องถาม Q2" รายละเอียดครบทุกข้ออยู่ใน BRIEF.md</p></section>
 </div><script>
 (function(){
-if(window.self===window.top)document.documentElement.classList.add('solo');
+var html=document.documentElement; // a chat gives its theme and its own margins; a shared page is in a frame without either
+if(window.self===window.top||!getComputedStyle(html).getPropertyValue('--background').trim())html.classList.add('solo');
 var root=document.querySelector('.ov'),NS='http://www.w3.org/2000/svg',serial=0;
 function add(parent,name,facts){var e=document.createElementNS(NS,name);for(var k in facts)e.setAttribute(k,facts[k]);
 parent.appendChild(e);return e}

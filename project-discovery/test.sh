@@ -43,6 +43,13 @@ prompts = ' '.join(Path('references/research.md').read_text(encoding='utf-8').sp
 for rule in ('fork_turns="none"', 'Never the `fork` type'):  # without these an agent sees the whole conversation
     if rule not in prompts:
         bad.append(f'references/research.md no longer says {rule}')
+style = Path('scripts/overview.py').read_text(encoding='utf-8')
+if 'var(--card' in style:  # in an Orca chat --card is the colour of the page, so boxes and lanes disappear
+    bad.append('scripts/overview.py: mix the box colour from --text and --paper, not from --card')
+if not re.search(r'^html\{[^}]*background:var\(--background,', style, re.M):  # a shared page sits in a white frame, no theme
+    bad.append('scripts/overview.py: html must always paint its own background, also inside a frame')
+if "getPropertyValue('--background')" not in style:
+    bad.append('scripts/overview.py: a frame that gives no theme needs the margins of a page on its own')
 for name in set(re.findall(r'(?:references|scripts)/[\w-]+\.\w+', skill)):
     if not Path(name).exists():
         bad.append(f'SKILL.md names {name}, which does not exist')
