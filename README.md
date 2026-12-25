@@ -73,16 +73,17 @@ that copies them all, ready to send.
 
 ```mermaid
 flowchart LR
-  A[Documents<br>and chat] --> B[Understand]
-  B --> C[Explain]
-  C --> D1[Your own<br>earlier work]
-  C --> D2[Others who<br>did it]
-  C --> D3[Technology<br>that fits]
+  A[Documents<br>and chat] --> B[Understand<br>and explain]
+  B --> D1[Your own<br>earlier work]
+  B --> D2[Others who<br>did it]
+  B --> D3[Technology<br>that fits]
   D1 --> E[Recommend<br>one approach]
   D2 --> E
   D3 --> E
   E --> F[Review by<br>fresh agents]
   F --> G[OVERVIEW.html<br>BRIEF.md]
+  G ~~~ H[ ]
+  style H fill:none,stroke:none
 ```
 
 - **You can read before it is finished.** The explanation comes before the research, so a wrong reading is caught early.
