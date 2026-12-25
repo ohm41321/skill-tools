@@ -1,0 +1,95 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>README banner</title>
+<!-- Drawn by build.py in this folder: banner.html?lang=en|th, light and dark. -->
+<style>
+:root{--ink:light-dark(#1f4396,#9db8ff);--mark:light-dark(#ffe27a,#6d5a14);--paper:light-dark(#fff,#262c3c);--under:light-dark(#d5def4,#1c2233);--desk:light-dark(#e9eefb,#111624);
+--text:light-dark(#1b1d23,#e9eaee);--quiet:light-dark(#5a5f6b,#a4a9b5);--print:light-dark(#4a4e58,#b4b9c4);--line:light-dark(#d3d9e8,#333a4d)}
+*{box-sizing:border-box;margin:0}
+body{background:transparent}
+#banner{position:relative;width:1280px;height:560px;overflow:hidden;border-radius:18px;background:var(--desk);color:var(--text);
+font-family:"Sukhumvit Set","IBM Plex Sans Thai Looped",sans-serif}
+.say{position:absolute;left:52px;top:138px;width:470px}
+h1{font-size:58px;line-height:1.1;white-space:nowrap;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
+.say p{font-size:25px;line-height:1.5;font-weight:600;margin-top:22px;text-wrap:balance}
+.say p+p{font-size:18px;line-height:1.65;font-weight:500;color:var(--quiet);margin-top:12px}
+.stamp{display:inline-block;margin-top:30px;border:3px solid var(--ink);color:var(--ink);border-radius:6px;padding:1px 14px;font-weight:700;font-size:21px;
+line-height:1.65;transform:rotate(-2.5deg)}
+.under{position:absolute;left:566px;top:-40px;width:426px;height:660px;background:var(--under);transform:rotate(1.4deg)}
+.sheet{position:absolute;left:556px;top:-34px;width:426px;height:640px;padding:62px 38px 0 42px;background:var(--paper);transform:rotate(-1.6deg);font:400 13.5px/1.72 "Thonburi","Times New Roman",serif;color:var(--print)}
+html[lang=en] .sheet{font:400 14px/1.56 "Times New Roman",Times,serif}
+.sheet b{display:block;margin:13px 0 3px;color:var(--text)}
+.sheet p{margin-bottom:5px}
+mark{background:var(--mark);color:var(--text);padding:1px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.note{position:absolute;left:1034px;width:206px;color:var(--ink);font-size:18px;line-height:1.42;font-weight:700;text-wrap:balance}
+.note small{display:block;font-size:15px;line-height:1.5;font-weight:500;color:var(--text);margin-top:3px}
+svg{position:absolute;inset:0;pointer-events:none}
+path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+circle{fill:var(--ink)}
+</style>
+<div id="banner"></div>
+<script>
+const words = {
+  en: {
+    lead: 'Understand the project before you plan it.',
+    more: 'Client documents go in. Out come one page you can explain in the meeting and a checked brief to plan from.',
+    stamp: 'Ready to plan',
+    sheet: [
+      ['b', '4. Scope of work'],
+      ['p', '4.1 The Contractor shall develop a room booking system for web browsers, supporting not fewer than 500 concurrent users.'],
+      ['p', '4.2 The system shall prevent overlapping bookings of the same room in all cases.'],
+      ['p', '4.3 Bookings of the 4 large rooms require approval by an authorised person.'],
+      ['p', '4.4 Users shall sign in with the accounts of the personnel system. <mark id="m2">The Contractor shall carry out the connection.</mark>'],
+      ['p', '4.5 The status of every room shall be shown in real time on a display at its door.'],
+      ['p', '4.9 The Contractor shall make <mark id="m3">further changes as the committee sees fit</mark>, at no additional charge.'],
+      ['b', '5. Delivery and payment'],
+      ['p', '5.1 Instalment 1, 30 per cent of the fee, upon delivery of <mark id="m1">a working prototype under clauses 4.1 to 4.5</mark> within 45 days of signing.'],
+      ['p', '5.2 Instalment 2, 50 per cent of the fee, upon delivery of the complete system within 90 days.'],
+    ],
+    notes: [
+      ['m2', 128, 'Its vendor is gone.', 'Ask how to connect before you quote.'],
+      ['m3', 262, 'Work without an end.', 'Get a limit in writing.'],
+      ['m1', 388, 'Almost the whole system, by day 45.', 'No first payment without it.'],
+    ],
+  },
+  th: {
+    lead: 'เข้าใจโปรเจกต์ก่อนเริ่มวางแผน',
+    more: 'ใส่เอกสารลูกค้าเข้าไป ได้หน้าอธิบายที่เอาไปคุยในห้องประชุมได้ กับ brief ที่ตรวจแล้วสำหรับวางแผน',
+    stamp: 'เริ่มวางแผนได้',
+    sheet: [
+      ['b', '4. ขอบเขตการดำเนินงาน'],
+      ['p', '4.1 พัฒนาระบบจองห้องประชุมผ่านเว็บเบราว์เซอร์ รองรับผู้ใช้งานพร้อมกันไม่น้อยกว่า 500 คน'],
+      ['p', '4.2 ระบบต้องป้องกันการจองห้องเดียวกันในช่วงเวลาที่ทับซ้อนกันได้ทุกกรณี'],
+      ['p', '4.3 การจองห้องประชุมใหญ่ 4 ห้อง ต้องได้รับอนุมัติจากผู้มีอำนาจก่อน'],
+      ['p', '4.4 ผู้ใช้เข้าสู่ระบบด้วยบัญชีเดียวกับระบบบุคลากรของผู้ว่าจ้าง <mark id="m2">โดยผู้รับจ้างเป็นผู้ดำเนินการเชื่อมต่อ</mark>'],
+      ['p', '4.5 แสดงสถานะห้องบนจอหน้าห้องประชุมทุกห้องแบบทันที พร้อมติดตั้งให้ใช้งานได้'],
+      ['p', '4.9 ปรับปรุงระบบเพิ่มเติม<mark id="m3">ตามที่คณะกรรมการตรวจรับพัสดุเห็นสมควร</mark> โดยไม่คิดค่าใช้จ่ายเพิ่ม'],
+      ['b', '5. การส่งมอบและการจ่ายเงิน'],
+      ['p', '5.1 งวดที่ 1 ร้อยละ 30 ของค่าจ้าง เมื่อส่งมอบ<mark id="m1">ต้นแบบที่ใช้งานได้ตามข้อ 4.1 ถึง 4.5</mark> ภายใน 45 วันนับถัดจากวันลงนามในสัญญา'],
+      ['p', '5.2 งวดที่ 2 ร้อยละ 50 ของค่าจ้าง เมื่อส่งมอบและติดตั้งระบบครบทุกข้อ ภายใน 90 วัน'],
+    ],
+    notes: [
+      ['m2', 124, 'บริษัทที่ทำระบบนั้นหมดสัญญาไปแล้ว', 'ถามวิธีเชื่อมก่อนเสนอราคา'],
+      ['m3', 272, 'งานที่ไม่มีจุดจบ', 'ขอขอบเขตเป็นลายลักษณ์อักษร'],
+      ['m1', 396, 'เกือบทั้งระบบ ภายในวันที่ 45', 'ไม่ครบก็ยังไม่ได้เงินงวดแรก'],
+    ],
+  },
+};
+const lang = new URLSearchParams(location.search).get('lang') === 'th' ? 'th' : 'en', w = words[lang], box = document.getElementById('banner');
+document.documentElement.lang = lang;
+document.documentElement.style.colorScheme = new URLSearchParams(location.search).get('theme') === 'dark' ? 'dark' : 'light';
+box.innerHTML = `<div class="under"></div><div class="sheet">${w.sheet.map(([tag, text]) => `<${tag}>${text}</${tag}>`).join('')}</div>
+<div class="say"><h1>project-discovery</h1><p>${w.lead}</p><p>${w.more}</p><span class="stamp">${w.stamp}</span></div>
+${w.notes.map(([id, top, text, next]) => `<div class="note" data-for="${id}" style="top:${top}px">${text}<small>${next}</small></div>`).join('')}<svg></svg>`;
+document.fonts.ready.then(() => {
+  const home = box.getBoundingClientRect(), drawn = [...document.querySelectorAll('.note')].map(note => {
+    // The dot sits in the margin of the paper, so that no line runs through the text.
+    const mark = document.getElementById(note.dataset.for), line = mark.getClientRects()[0], column = mark.parentElement.getBoundingClientRect();
+    const x1 = column.right - home.left + 12, y1 = line.top + line.height / 2 - home.top, to = note.getBoundingClientRect(), x2 = to.left - home.left - 12, y2 = to.top - home.top + 14;
+    return `<circle cx="${x1}" cy="${y1}" r="4"/><path d="M${x1} ${y1} C ${x1 + (x2 - x1) * .55} ${y1}, ${x2 - (x2 - x1) * .45} ${y2}, ${x2} ${y2}"/>`;
+  });
+  box.querySelector('svg').innerHTML = drawn.join('');
+  box.querySelector('svg').setAttribute('viewBox', '0 0 1280 560');
+  document.body.dataset.ready = '1';
+});
+</script>

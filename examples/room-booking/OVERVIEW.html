@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>ระบบจองห้องประชุมกลาง</title><style>
+.ov{--ink:light-dark(#1f4396,#9db8ff);--ink-soft:light-dark(#e9eefb,#1e2946);--mark:light-dark(#ffe27a,#6d5a14);
+--stop:light-dark(#a92d1c,#ff9c88);--stop-soft:light-dark(#fcebe7,#3d211c);--ok:light-dark(#17694a,#7ed6ad);
+--paper:var(--background,light-dark(#fff,#15171c));--text:var(--foreground,light-dark(#1b1d23,#e9eaee));
+--sheet:var(--card,light-dark(#f7f8fa,#1d2027));--quiet:var(--muted-foreground,light-dark(#5a5f6b,#a4a9b5));
+--line:var(--border,light-dark(#d9dce3,#343842));--round:var(--radius,8px);
+color:var(--text);font:400 16px/1.75 "IBM Plex Sans Thai Looped","Sarabun","Thonburi","Leelawadee UI","Noto Sans Thai",
+var(--font-sans,system-ui),sans-serif;overflow-wrap:anywhere}
+html.solo body{margin:0;background:light-dark(#fff,#15171c)}
+html.solo .ov{max-width:980px;margin:0 auto;padding:40px 24px 80px}
+.ov *{box-sizing:border-box}
+.ov h1,.ov h2,.ov h3,.ov .lead,.ov .stamp,.ov .lane{font-family:"Sukhumvit Set","Leelawadee UI","Noto Sans Thai",
+var(--font-sans,system-ui),sans-serif}
+.ov h1{font-size:clamp(1.55rem,4.6vw,2.2rem);line-height:1.4;font-weight:700;margin:0 0 .5rem;text-wrap:balance}
+.ov h2{font-size:1.4rem;line-height:1.45;font-weight:700;margin:0 0 .75rem}
+.ov h3{font-size:1.05rem;line-height:1.5;font-weight:700;margin:0 0 .25rem}
+.ov p{margin:0 0 .75rem;max-width:46em}
+.ov section{margin-top:3rem}
+.ov ul,.ov ol{margin:0;padding-left:1.25rem}
+.ov li{margin:.25rem 0}
+.ov a{color:var(--ink)}
+.ov :focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:3px}
+.ov .quiet{color:var(--quiet);font-size:.9rem}
+.ov .stamp{display:inline-block;border:2px solid var(--ink);color:var(--ink);border-radius:4px;padding:0 .6rem;
+font-weight:700;font-size:.95rem;line-height:1.7;transform:rotate(-1.5deg);margin-right:.6rem}
+.ov .state{margin-bottom:1.5rem}
+.ov .lead{font-size:1.2rem;line-height:1.75;font-weight:500}
+.ov .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:1rem 2rem}
+.ov ul:empty,.ov .facts:empty{display:none}
+.ov .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.75rem 1.5rem;margin:1.5rem 0 0;
+padding:1rem 0;border-block:1px solid var(--line)}
+.ov .facts dt{color:var(--quiet);font-size:.85rem}
+.ov .facts dd{margin:0;font-weight:700;font-size:1.05rem;line-height:1.5}
+.ov .toc{display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;margin-top:1.25rem;font-size:.92rem}
+.ov .story{background:var(--sheet);border-radius:var(--round);padding:1rem 1.25rem;margin:1rem 0}
+.ov .story p:last-child{margin-bottom:0}
+.ov .rows>*{padding:1rem 0;border-top:1px solid var(--line)}
+.ov .rows>*:last-child{border-bottom:1px solid var(--line)}
+.ov .rows p{margin-bottom:.35rem}
+.ov .head{display:flex;flex-wrap:wrap;gap:.15rem 1rem;justify-content:space-between;align-items:baseline}
+.ov .level{white-space:nowrap;font-size:.88rem;font-weight:600}
+.ov .level i{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;border:1.5px solid currentColor;margin-right:.2rem}
+.ov .level i.on{background:currentColor}
+.ov .easy{color:var(--ok)}.ov .medium{color:var(--text)}.ov .hard{color:var(--stop)}
+.ov details{display:inline-block;vertical-align:top;margin:.35rem 1.5rem 0 0}
+.ov details[open]{display:block;margin-right:0}
+.ov summary{cursor:pointer;color:var(--ink);font-size:.92rem;width:fit-content}
+.ov details[open]>summary{margin-bottom:.4rem}
+.ov .must{color:var(--stop);font-weight:700}
+.ov .term{color:inherit;text-decoration:none;background:linear-gradient(transparent 62%,var(--mark) 62%,var(--mark) 94%,
+transparent 94%);cursor:help}
+.ov .cite{font-size:.78rem;font-family:var(--font-mono,ui-monospace,monospace);text-decoration:none;color:var(--ink);
+background:var(--ink-soft);border-radius:3px;padding:0 .3rem;margin-left:.2rem;white-space:nowrap}
+.ov .ref{font-size:.78rem;font-family:var(--font-mono,ui-monospace,monospace);color:var(--quiet);white-space:nowrap}
+.ov .draw{container-type:inline-size;margin:1rem 0 2rem}
+.ov .flow{position:relative;display:grid;gap:30px 0}
+.ov .draw svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.ov .draw path{fill:none;stroke:var(--ink);stroke-width:1.6}
+.ov .draw marker path{fill:var(--ink);stroke:none}
+.ov .lane{font-weight:700;text-align:center;padding:.4rem .5rem;border-bottom:3px solid var(--ink);line-height:1.4;
+margin:0 6px;align-self:end}
+.ov .track{background:var(--sheet);grid-row:1/-1;margin:0 6px;border-radius:var(--round)}
+.ov .step{position:relative;margin:0 14px;background:var(--paper);border:1px solid var(--line);border-radius:var(--round);
+padding:.6rem .7rem .6rem;font-size:.92rem;line-height:1.6}
+.ov .step b{color:var(--ink);font-variant-numeric:tabular-nums;margin-right:.3rem}
+.ov .step .who{display:none;font-weight:700;font-size:.82rem;color:var(--quiet)}
+.ov .step .turn{display:block;margin-top:.35rem;color:var(--stop);font-size:.86rem}
+.ov .step .note{display:block;margin-top:.25rem;color:var(--quiet);font-size:.86rem}
+.ov .when{display:inline-block;font-size:.82rem;font-weight:600;border:1.5px solid var(--ink);color:var(--ink);
+border-radius:4px;padding:0 .45rem;margin-right:.4rem;line-height:1.6}
+.ov .when.today{border-style:dashed}
+.ov .flow.today .lane{border-bottom-style:dashed}
+.ov .map{position:relative;display:flex;gap:56px;align-items:stretch}
+.ov .zone{flex:1 1 0;min-width:0;background:var(--sheet);border-radius:var(--round);padding:.75rem;display:flex;
+flex-direction:column;gap:38px;}
+.ov .zone>h3{margin:0 0 -22px;font-size:.95rem;color:var(--quiet)}
+.ov .node{position:relative;z-index:1;background:var(--paper);border:1px solid var(--line);border-radius:var(--round);
+padding:.5rem .7rem;font-size:.92rem;line-height:1.55}
+.ov .node strong{display:block}
+.ov .map text{font:700 12px system-ui,sans-serif;fill:var(--paper);text-anchor:middle;dominant-baseline:central}
+.ov .map circle{fill:var(--ink)}
+.ov .map svg.top{z-index:2}
+.ov .links{margin-top:1rem;font-size:.92rem;columns:2 280px}
+.ov .time{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.25rem 0;list-style:none;padding:0}
+.ov .time li{position:relative;border-top:3px solid var(--ink);padding:.7rem 1rem 0 0;margin:0;font-size:.92rem;line-height:1.6}
+.ov .time li::before{content:"";position:absolute;top:-8px;left:0;width:13px;height:13px;border-radius:50%;
+background:var(--ink)}
+.ov .time strong{display:block}
+.ov button{font:inherit;font-size:.92rem;color:var(--ink);background:none;border:1px solid var(--ink);
+border-radius:var(--round);padding:.2rem .9rem;cursor:pointer;margin-top:1rem}
+.ov button:hover{background:var(--ink-soft)}
+.ov dl.terms{display:grid;grid-template-columns:minmax(100px,max-content) 1fr;gap:.6rem 1.25rem;margin:0}
+.ov dl.terms dt{font-weight:700;max-width:16ch}
+.ov dl.terms dd{margin:0}
+.ov .tip{position:absolute;z-index:9;max-width:min(320px,90vw);background:var(--text);color:var(--paper);font-size:.88rem;
+line-height:1.6;padding:.5rem .8rem;border-radius:var(--round);pointer-events:none}
+.ov .table{overflow-x:auto}
+.ov table{border-collapse:collapse;width:100%;font-size:.95rem;margin-top:1rem}
+.ov th,.ov td{text-align:left;vertical-align:top;padding:.6rem 1rem .6rem 0;border-top:1px solid var(--line);min-width:110px}
+.ov th{font-size:.85rem;color:var(--quiet);font-weight:600;border-top:0}
+.ov .toc+p{margin-top:.6rem}
+@container (max-width:640px){.ov .map{flex-direction:column;gap:14px}.ov .zone{gap:12px}.ov .zone>h3{margin:0}
+.ov .arrows{display:none}}
+@media (max-width:480px){.ov dl.terms{grid-template-columns:1fr;gap:0}.ov dl.terms dd{margin-bottom:.75rem}
+.ov tr:has(th){display:none}.ov tr{display:block;border-top:1px solid var(--line);padding:.6rem 0}
+.ov td{display:block;border:0;padding:0}.ov td:first-child{color:var(--quiet);font-size:.85rem}}
+@media print{.ov details{display:block}.ov button{display:none}}
+</style></head><body><div class="ov">
+<header><h1>ระบบจองห้องประชุมกลาง</h1><div class="state"><span class="stamp">เริ่มวางแผนได้</span><span class="quiet">อ่านเอกสารและค้นข้อมูลแล้ว ยังต้องถามลูกค้า 14 เรื่อง (3 เรื่องก่อนเสนอราคา) ยังไม่ได้ค้น 1 ที่ ตรวจทานแล้วโดย AI อีกตัวที่ไม่ได้เขียนหน้านี้</span></div><dl class="facts"><div><dt>วงเงิน</dt><dd>1,200,000 บาท รวม VAT <span class="ref" tabindex="0" data-tip="ราคารวมทุกอย่างต้องไม่เกิน 1,200,000 บาท รวม VAT แล้ว">R14</span></dd></div><div><dt>ส่งมอบครบ</dt><dd>90 วันหลังเซ็น <span class="ref" tabindex="0" data-tip="วันที่ระบบต้องครบ: TOR ให้ส่งมอบและติดตั้งภายใน 90 วันหลังเซ็น แต่ผู้ประสานงานขอเปิดใช้ใน 60 วัน งวดที่ 2 ได้เงิน 50%">R12</span></dd></div><div><dt>จอหน้าห้อง</dt><dd>24 ห้อง <span class="ref" tabindex="0" data-tip="มีจอหน้าห้องครบทั้ง 24 ห้อง เปลี่ยนสถานะทันทีเมื่อมีคนจอง พร้อมติดตั้ง">R6</span></dd></div><div><dt>ยื่นข้อเสนอภายใน</dt><dd>29 มกราคม 2570 <span class="ref" tabindex="0" data-tip="ผู้ยื่นต้องเป็นบริษัทไทยที่ไม่ถูกรัฐระงับการยื่นงาน เคยทำระบบให้รัฐในสัญญาเดียว 500,000 บาทขึ้นไปภายใน 3 ปี และยื่นภายใน 29 มกราคม 2570">R16</span></dd></div></dl><nav class="toc" aria-label="หัวข้อ"><a href="#what">คืออะไร</a><a href="#wants">ลูกค้าต้องการอะไร</a><a href="#parts">ต้องทำอะไร</a><a href="#works">ทำงานอย่างไร</a><a href="#not">อะไรไม่ต้องทำ</a><a href="#hidden">อะไรซ่อนอยู่</a><a href="#ask">ถามอะไรลูกค้า</a><a href="#assume">เราเดาอะไรไว้</a><a href="#before">มีใครทำแล้ว</a><a href="#build">ใช้อะไรทำ</a><a href="#hard">ยากแค่ไหน</a><a href="#terms">ศัพท์</a><a href="#source">ที่มา</a></nav><p class="quiet">รหัสเล็ก ๆ บอกที่มา ชี้หรือแตะเพื่ออ่าน: R ข้อกำหนด, G เรื่องที่เอกสารไม่พูดถึง, S สิ่งที่เราถือว่าจริงไปก่อน, Q คำถามถึงลูกค้า, C ผลค้นคว้าพร้อมแหล่งที่มา</p>
+</header><section id="what"><h2>โปรเจกต์นี้คืออะไร</h2>
+<p class=lead>เว็บสำหรับจองห้องประชุมของสำนักงาน เจ้าหน้าที่เลือกห้องและเวลาเองจากมือถือหรือคอมพิวเตอร์ ระบบไม่ยอมให้สองคนได้ห้องเดียวกันในเวลาเดียวกัน และมีจอหน้าห้องบอกว่าตอนนี้ว่างหรือไม่ ห้องใหญ่ 4 ห้องยังต้องให้คนอนุมัติ ระบบไม่ได้ตัดสินแทน</p>
+<div class="story"><h3>ตัวอย่างการใช้งานจริง</h3><p>เรื่องสมมติ: คุณนิดต้องการห้องสำหรับ 8 คนบ่ายวันพุธ เธอเปิดมือถือ เห็นว่าห้องที่ใช้ประจำเพิ่งถูกจองไป ระบบไม่ให้กดซ้ำ จึงเลือกห้องข้าง ๆ ที่ว่างแทน จอหน้าห้องเปลี่ยนเป็นไม่ว่างในช่วงที่เธอจอง พอถึงเวลาเธอก็เดินเข้าห้องได้เลย ไม่ต้องโทรถามใคร</p></div>
+<p><strong>เรื่องแรกที่ต้องรู้:</strong> คำว่า<a class="term" href="#term-0" data-tip="ของตัวแรกที่ทำให้ดูก่อนของจริง">ต้นแบบ</a>ในงวดแรกคือเกือบทั้งระบบ <a href="#hidden">ดูเหตุผลและสิ่งที่ต้องทำ</a></p>
+</section><section id="wants"><h2>ลูกค้าต้องการอะไร</h2>
+<div class="pair"><div><h3>ปัญหาวันนี้</h3><p>วันนี้ทุกคนต้องโทรหาฝ่ายอาคารแล้วรอให้จดลงสมุด ครึ่งปีที่ผ่านมามีการจองชนกัน 31 ครั้ง และห้องที่จองไว้ราวหนึ่งในสี่ไม่มีใครมาใช้</p></div><div><h3>เป้าหมาย</h3><p>เจ้าหน้าที่จองเองได้โดยไม่ต้องโทร ไม่มีการจองชนกัน และห้องที่ถูกจองทิ้งไว้มีน้อยลง</p></div></div>
+<h3>ใครเกี่ยวข้องบ้าง</h3><ul>
+<li><strong>เจ้าหน้าที่</strong> จองและยกเลิกเองจากมือถือหรือคอมพิวเตอร์</li>
+<li><strong>ผู้อนุมัติห้องใหญ่</strong> กดอนุมัติหรือไม่อนุมัติ ยังไม่รู้ว่าเป็นใคร</li>
+<li><strong>ฝ่ายอาคาร</strong> ดูแลรายชื่อห้องและอ่านรายงาน แทนการรับโทรศัพท์</li>
+<li><strong>ฝ่ายไอที</strong> ดูแล<a class="term" href="#term-9" data-tip="คอมพิวเตอร์ที่เปิดตลอดเพื่อให้คนอื่นเข้ามาใช้ระบบ">เครื่องแม่ข่าย</a>และบัญชีผู้ใช้</li>
+</ul>
+</section><section id="parts"><h2>เราต้องทำอะไรบ้าง</h2>
+<div class="rows">
+<div><div class="head"><h3>หน้าจองห้อง</h3><span class="level easy"><i class=on></i><i></i><i></i> ง่าย</span></div><p>ค้นห้องว่าง เลือกเวลา จองและยกเลิก ใช้บนมือถือได้</p><p class="quiet">ระบบเปิดมีให้แล้ว เหลือแปลและจัดหน้าให้เข้าใจง่าย</p><details><summary>มุมเทคนิค</summary><p>ปรับหน้าเว็บของระบบเปิด และแปลไทยส่วนที่เหลือ</p></details><details><summary>ข้อกำหนด 1 ข้อ และที่มาในเอกสาร</summary><ul><li><span class="ref">R1</span> เจ้าหน้าที่จองห้องเองผ่านเว็บ ใช้ได้ทั้งคอมพิวเตอร์และมือถือ <span class="quiet">(D1 L25)</span><br><span class="quiet">ตรวจรับ: ให้เจ้าหน้าที่ 5 คนที่ไม่เคยอบรมลองจองห้องว่างจากมือถือ อย่างน้อย 4 คนทำสำเร็จภายใน 2 นาที (เกณฑ์ที่เราเสนอ)</span></li></ul></details></div>
+<div><div class="head"><h3>ตัวกันจองชน</h3><span class="level hard"><i class=on></i><i class=on></i><i class=on></i> ยาก</span></div><p>เมื่อสองคนกดห้องเดียวกันพร้อมกัน ให้ได้แค่คนเดียว และยังเร็วเมื่อคนเข้าพร้อมกันมาก</p><p class="quiet"><a class="term" href="#term-1" data-tip="เอกสารที่ลูกค้าเขียนว่าต้องการอะไร จ่ายอย่างไร และใครยื่นได้">TOR</a> เขียนว่าทุกกรณี และปัญหานี้เห็นเฉพาะตอนกดพร้อมกันจริง ลองคนเดียวไม่มีวันเจอ ระบบเปิดสองตัวที่เราดูเคยพลาดเรื่องนี้ทั้งคู่</p><details><summary>มุมเทคนิค</summary><p>ให้คำขอที่มาทีหลังรอจนคำขอแรกบันทึกเสร็จ แล้วทดสอบด้วยคำขอพร้อมกัน</p></details><details><summary>ข้อกำหนด 2 ข้อ และที่มาในเอกสาร</summary><ul><li><span class="ref">R2</span> รองรับคนใช้พร้อมกัน 500 คน <span class="quiet">(D1 L25)</span><br><span class="quiet">ตรวจรับ: จำลอง 500 คนเปิดปฏิทินและจองพร้อมกันบนเครื่องของสำนักงาน ทุกหน้าตอบภายใน 3 วินาทีและไม่มีคำขอที่ล้มเหลว (เกณฑ์ที่เราเสนอ)</span></li><li><span class="ref">R3</span> ห้องเดียวกันเวลาทับกันจองได้รายเดียวเสมอ <span class="quiet">(D1 L27)</span><br><span class="quiet">ตรวจรับ: ส่งคำขอจองห้องเดียวกันเวลาเดียวกันพร้อมกัน 500 คำขอ สำเร็จหนึ่งรายการ ที่เหลือได้ข้อความว่าห้องไม่ว่าง</span></li></ul></details></div>
+<div><div class="head"><h3>อนุมัติห้องใหญ่</h3><span class="level medium"><i class=on></i><i class=on></i><i></i> ปานกลาง</span></div><p>พักการจองไว้จนผู้อนุมัติกด แล้วแจ้งผู้จอง</p><p class="quiet">ตัวระบบง่าย แต่ยังไม่มีใครบอกว่าใครอนุมัติและใครแทนเมื่อลา</p><details><summary>มุมเทคนิค</summary><p>ใช้ขั้นอนุมัติที่ระบบเปิดมี โดยแยกห้องใหญ่เป็นกลุ่มของมันเอง</p></details><details><summary>ข้อกำหนด 1 ข้อ และที่มาในเอกสาร</summary><ul><li><span class="ref">R4</span> ห้องใหญ่ 4 ห้องต้องมีคนอนุมัติก่อน <span class="quiet">(D1 L29 · ยังไม่ยืนยัน)</span><br><span class="quiet">ตรวจรับ: การจองห้องใหญ่ขึ้นว่ารออนุมัติ และกลายเป็นยืนยันหลังผู้อนุมัติกดเท่านั้น</span></li></ul></details></div>
+<div><div class="head"><h3>บัญชีเดียวกับระบบบุคลากร</h3><span class="level hard"><i class=on></i><i class=on></i><i class=on></i> ยาก</span></div><p>เจ้าหน้าที่ใช้ชื่อและรหัสเดิม ไม่ต้องสมัครใหม่</p><p class="quiet">บริษัทที่ทำระบบบุคลากรหมดสัญญาแล้ว จึงอาจไม่มีใครเปิดทางให้เชื่อม</p><details><summary>มุมเทคนิค</summary><p>ตัวเชื่อม <a class="term" href="#term-2" data-tip="วิธีมาตรฐานที่ให้โปรแกรมหนึ่งถามอีกระบบว่าชื่อกับรหัสนี้ถูกไหม">LDAP</a> หรือ <a class="term" href="#term-3" data-tip="วิธีมาตรฐานอีกแบบ ที่พาผู้ใช้ไปเข้าระบบที่เดิมแล้วส่งกลับมา">SAML</a></p></details><details><summary>ข้อกำหนด 1 ข้อ และที่มาในเอกสาร</summary><ul><li><span class="ref">R5</span> เข้าระบบด้วยบัญชีเดียวกับระบบบุคลากร และเราเป็นคนเชื่อม <span class="quiet">(D1 L31, D2 L7 · ยังไม่ยืนยัน)</span><br><span class="quiet">ยังตรวจรับไม่ได้ ขาด: วิธีที่ระบบบุคลากรยอมให้ระบบอื่นตรวจบัญชี</span></li></ul></details></div>
+<div><div class="head"><h3>จอหน้าห้อง</h3><span class="level medium"><i class=on></i><i class=on></i><i></i> ปานกลาง</span></div><p>บอกว่าห้องว่างหรือไม่ว่าง และคืนห้องเมื่อไม่มีใครมา ถ้าสำนักงานตกลงเอาส่วนนี้</p><p class="quiet">หน้าจอมีแล้ว แต่ยังขาดอย่างน้อย 14 จอ ต้องยึดกับผนัง 24 จุดใน 3 อาคาร และส่วนคืนห้องต้องเขียนเพิ่ม</p><details><summary>มุมเทคนิค</summary><p>แท็บเล็ตเปิดหน้าเว็บค้างไว้</p></details><details><summary>ข้อกำหนด 2 ข้อ และที่มาในเอกสาร</summary><ul><li><span class="ref">R6</span> มีจอหน้าห้องครบทั้ง 24 ห้อง เปลี่ยนสถานะทันทีเมื่อมีคนจอง พร้อมติดตั้ง <span class="quiet">(D1 L33, D1 L7, D2 L5 · ยังไม่ยืนยัน)</span><br><span class="quiet">ตรวจรับ: จองห้องจากมือถือแล้วจอหน้าห้องนั้นเปลี่ยนสถานะภายใน 1 นาที ครบทั้ง 24 ห้อง (เวลานี้เราเสนอเอง ดู S11)</span></li><li><span class="ref">R17</span> คืนห้องให้คนอื่นเมื่อจองแล้วไม่มีใครมา <span class="quiet">(D1 L15, D1 L9 · เราตีความเอง · ยังไม่ยืนยัน)</span><br><span class="quiet">ตรวจรับ: จองแล้วไม่กดยืนยันว่ามาถึงภายในเวลาที่ตกลง ห้องกลับมาว่างเองและจอหน้าห้องเปลี่ยนตาม</span></li></ul></details></div>
+<div><div class="head"><h3>รายงานรายเดือน</h3><span class="level easy"><i class=on></i><i></i><i></i> ง่าย</span></div><p>บอกว่าห้องไหนถูกจองมากน้อยแค่ไหนในแต่ละเดือน</p><p class="quiet">ข้อมูลอยู่ในระบบครบ เหลือจัดรูปแบบ</p><details><summary>มุมเทคนิค</summary><p>รายงานจากระบบเปิด ส่งออกเป็น Excel</p></details><details><summary>ข้อกำหนด 1 ข้อ และที่มาในเอกสาร</summary><ul><li><span class="ref">R7</span> รายงานการใช้ห้องรายเดือน เปิดใน Excel ได้ <span class="quiet">(D1 L35)</span><br><span class="quiet">ตรวจรับ: เลือกเดือนแล้วได้ไฟล์ที่บอกจำนวนครั้งและชั่วโมงที่จอง แยกตามห้อง</span></li></ul></details></div>
+<div><div class="head"><h3>ติดตั้งและย้ายข้อมูล</h3><span class="level medium"><i class=on></i><i class=on></i><i></i> ปานกลาง</span></div><p>ลงระบบบนเครื่องของสำนักงาน และพิมพ์การจองจากสมุดเข้าไปก่อนเปิดใช้</p><p class="quiet">ยังไม่รู้ขนาดเครื่อง และสมุดยังมีรายการใหม่จนถึงวันสุดท้าย</p><details><summary>มุมเทคนิค</summary><p>ติดตั้งแบบไม่ต้องพึ่งอินเทอร์เน็ต แล้วสุ่มตรวจกับสมุด</p></details><details><summary>ข้อกำหนด 2 ข้อ และที่มาในเอกสาร</summary><ul><li><span class="ref">R8</span> ติดตั้งบนเครื่องของสำนักงาน ข้อมูลห้ามอยู่ข้างนอก <span class="quiet">(D1 L37)</span><br><span class="quiet">ตรวจรับ: ตัดอินเทอร์เน็ตขาออกของเครื่องแล้วระบบยังจอง อนุมัติ และแสดงจอได้ครบ</span></li><li><span class="ref">R9</span> ย้ายการจองล่วงหน้าจากสมุดเข้าระบบก่อนเปิดใช้ <span class="quiet">(D1 L39)</span><br><span class="quiet">ตรวจรับ: สุ่ม 30 รายการจากสมุดหลังวันเปิดใช้ พบในระบบครบและเวลาตรงกัน (เกณฑ์ที่เราเสนอ)</span></li></ul></details></div>
+<div><div class="head"><h3>งานตามสัญญา</h3><span class="level medium"><i class=on></i><i class=on></i><i></i> ปานกลาง</span></div><p>ต้นแบบ ส่งมอบ อบรม พิมพ์คู่มือ รับประกัน และเอกสารยื่นข้อเสนอ</p><p class="quiet">ไม่ยากแต่มีวันกำหนดและค่าปรับ และมีข้อที่ให้แก้เพิ่มได้ไม่จำกัด</p><details><summary>มุมเทคนิค</summary><p>เป็นงานของคน ไม่ใช่โปรแกรม</p></details><details><summary>ข้อกำหนด 7 ข้อ และที่มาในเอกสาร</summary><ul><li><span class="ref">R10</span> แก้ระบบเพิ่มตามที่กรรมการเห็นสมควรโดยไม่คิดเงิน <span class="quiet">(D1 L41 · ยังไม่ยืนยัน)</span><br><span class="quiet">ยังตรวจรับไม่ได้ ขาด: ขอบเขตของคำว่าเห็นสมควร และจำนวนรอบที่แก้ได้</span></li><li><span class="ref">R11</span> <a class="term" href="#term-0" data-tip="ของตัวแรกที่ทำให้ดูก่อนของจริง">ต้นแบบ</a>ภายใน 45 วันหลังเซ็นต้องใช้ได้จริงแล้วห้าข้อ: จองเองโดยรับ 500 คนพร้อมกัน กันจองชน อนุมัติ บัญชีเดียวกัน และจอหน้าห้องครบทุกห้อง จึงได้เงิน 30% <span class="quiet">(D1 L25, D1 L45)</span><br><span class="quiet">ตรวจรับ: ผ่านการทดสอบของ R1 ถึง R6 ทุกข้อบนเครื่องของสำนักงานภายในวันที่ 45</span></li><li><span class="ref">R12</span> วันที่ระบบต้องครบ: TOR ให้ส่งมอบและติดตั้งภายใน 90 วันหลังเซ็น แต่ผู้ประสานงานขอเปิดใช้ใน 60 วัน งวดที่ 2 ได้เงิน 50% <span class="quiet">(D1 L47, D2 L3 · เอกสารขัดกัน)</span><br><span class="quiet">ตรวจรับ: ระบบครบทุกข้อใช้งานได้บนเครื่องของสำนักงานภายในวันที่ตกลงเป็นลายลักษณ์อักษร</span></li><li><span class="ref">R13</span> อบรมเจ้าหน้าที่ 60 คน และพิมพ์คู่มือ 30 เล่มภายใน 120 วันหลังเซ็น จึงได้เงินงวดสุดท้าย 20% <span class="quiet">(D1 L49)</span><br><span class="quiet">ตรวจรับ: มีใบลงชื่อครบ 60 คน และใบรับคู่มือ 30 เล่ม</span></li><li><span class="ref">R14</span> ราคารวมทุกอย่างต้องไม่เกิน 1,200,000 บาท รวม VAT แล้ว <span class="quiet">(D1 L53)</span><br><span class="quiet">ตรวจรับ: ใบเสนอราคารวมค่าจอ ค่าติดตั้ง ค่าอบรม และ <a class="term" href="#term-10" data-tip="ภาษีมูลค่าเพิ่ม">VAT</a> แล้วไม่เกินวงเงิน</span></li><li><span class="ref">R15</span> ส่งช้าถูกปรับ 0.10% ต่อวัน ซึ่งสูงสุดราว 1,200 บาทต่อวัน และต้องรับประกัน 1 ปี แก้ให้ใช้ได้ใน 24 ชั่วโมง <span class="quiet">(D1 L55, D1 L57, D1 L53)</span><br><span class="quiet">ตรวจรับ: มีช่องทางรับแจ้งที่บันทึกเวลา และทุกเรื่องที่แจ้งปิดได้ภายใน 24 ชั่วโมง</span></li><li><span class="ref">R16</span> ผู้ยื่นต้องเป็นบริษัทไทยที่ไม่ถูกรัฐระงับการยื่นงาน เคยทำระบบให้รัฐในสัญญาเดียว 500,000 บาทขึ้นไปภายใน 3 ปี และยื่นภายใน 29 มกราคม 2570 <span class="quiet">(D1 L19, D1 L21, D1 L59)</span><br><span class="quiet">ตรวจรับ: มีสำเนาสัญญาและหนังสือรับรองผลงานหนึ่งงานที่เข้าเงื่อนไข ก่อนเริ่มเขียนข้อเสนอ</span></li></ul></details></div>
+</div>
+<h3 style="margin-top:2rem">ส่งงานเมื่อไร</h3><ol class="time">
+<li><strong>29 มกราคม 2570 <span class="ref" tabindex="0" data-tip="ผู้ยื่นต้องเป็นบริษัทไทยที่ไม่ถูกรัฐระงับการยื่นงาน เคยทำระบบให้รัฐในสัญญาเดียว 500,000 บาทขึ้นไปภายใน 3 ปี และยื่นภายใน 29 มกราคม 2570">R16</span></strong>วันสุดท้ายที่ยื่นข้อเสนอ</li>
+<li><strong>45 วันหลังเซ็น <span class="ref" tabindex="0" data-tip="ต้นแบบภายใน 45 วันหลังเซ็นต้องใช้ได้จริงแล้วห้าข้อ: จองเองโดยรับ 500 คนพร้อมกัน กันจองชน อนุมัติ บัญชีเดียวกัน และจอหน้าห้องครบทุกห้อง จึงได้เงิน 30%">R11</span></strong>ต้นแบบที่ใช้ได้จริงห้าข้อ<br><span class="quiet">ได้เงิน 30%</span></li>
+<li><strong>90 วันหลังเซ็น <span class="ref" tabindex="0" data-tip="วันที่ระบบต้องครบ: TOR ให้ส่งมอบและติดตั้งภายใน 90 วันหลังเซ็น แต่ผู้ประสานงานขอเปิดใช้ใน 60 วัน งวดที่ 2 ได้เงิน 50%">R12</span></strong>ระบบครบ ติดตั้งแล้ว<br><span class="quiet">ได้เงิน 50%</span></li>
+<li><strong>120 วันหลังเซ็น <span class="ref" tabindex="0" data-tip="อบรมเจ้าหน้าที่ 60 คน และพิมพ์คู่มือ 30 เล่มภายใน 120 วันหลังเซ็น จึงได้เงินงวดสุดท้าย 20%">R13</span></strong>อบรม 60 คน ส่งคู่มือ 30 เล่ม<br><span class="quiet">ได้เงิน 20%</span></li>
+</ol>
+</section><section id="works"><h2>ระบบทำงานอย่างไร</h2>
+<h3><span class="when new">เมื่อมีระบบใหม่</span>จองห้องใหญ่หนึ่งครั้ง</h3><style>.ov #flow-1{grid-template-columns:repeat(4,minmax(0,1fr))}@container (max-width:600px){.ov #flow-1{grid-template-columns:1fr}.ov #flow-1 .lane,.ov #flow-1 .track{display:none}.ov #flow-1 .step{grid-column:1!important;grid-row:auto!important;margin:0}.ov #flow-1 .who{display:block}}</style><div class="draw"><div class="flow new" id="flow-1">
+<div class="track" style="grid-column:1;grid-row:1/8"></div><div class="lane" style="grid-column:1;grid-row:1">เจ้าหน้าที่</div>
+<div class="track" style="grid-column:2;grid-row:1/8"></div><div class="lane" style="grid-column:2;grid-row:1">ระบบจอง</div>
+<div class="track" style="grid-column:3;grid-row:1/8"></div><div class="lane" style="grid-column:3;grid-row:1">ผู้อนุมัติ</div>
+<div class="track" style="grid-column:4;grid-row:1/8"></div><div class="lane" style="grid-column:4;grid-row:1">ฝ่ายอาคาร</div>
+<div class="step" style="grid-column:1;grid-row:2"><span class="who">เจ้าหน้าที่</span><b>1</b>เลือกห้องและเวลาจากมือถือ</div>
+<div class="step" style="grid-column:2;grid-row:3"><span class="who">ระบบจอง</span><b>2</b>ตรวจว่าว่างและกันเวลาไว้<span class="turn">ถ้ามีคนจองแล้ว กลับไปขั้น 1</span></div>
+<div class="step" style="grid-column:3;grid-row:4"><span class="who">ผู้อนุมัติ</span><b>3</b>กดอนุมัติ<span class="note">เฉพาะห้องใหญ่ 4 ห้อง</span><span class="turn">ถ้าไม่อนุมัติ กลับไปขั้น 1</span></div>
+<div class="step" style="grid-column:2;grid-row:5"><span class="who">ระบบจอง</span><b>4</b>ยืนยันกับผู้จองและเปลี่ยนจอหน้าห้อง</div>
+<div class="step" style="grid-column:1;grid-row:6"><span class="who">เจ้าหน้าที่</span><b>5</b>เข้าใช้ห้อง<span class="note">ถ้าไม่มา ระบบคืนห้องได้ (งานเสริม รอตกลง)</span></div>
+<div class="step" style="grid-column:4;grid-row:7"><span class="who">ฝ่ายอาคาร</span><b>6</b>อ่านรายงานตอนสิ้นเดือน</div>
+</div></div>
+<h3><span class="when today">วันนี้</span>วิธีที่ใช้อยู่ตอนนี้</h3><style>.ov #flow-2{grid-template-columns:repeat(2,minmax(0,1fr))}@container (max-width:300px){.ov #flow-2{grid-template-columns:1fr}.ov #flow-2 .lane,.ov #flow-2 .track{display:none}.ov #flow-2 .step{grid-column:1!important;grid-row:auto!important;margin:0}.ov #flow-2 .who{display:block}}</style><div class="draw"><div class="flow today" id="flow-2">
+<div class="track" style="grid-column:1;grid-row:1/5"></div><div class="lane" style="grid-column:1;grid-row:1">เจ้าหน้าที่</div>
+<div class="track" style="grid-column:2;grid-row:1/5"></div><div class="lane" style="grid-column:2;grid-row:1">ฝ่ายอาคาร</div>
+<div class="step" style="grid-column:1;grid-row:2"><span class="who">เจ้าหน้าที่</span><b>1</b>โทรขอห้อง</div>
+<div class="step" style="grid-column:2;grid-row:3"><span class="who">ฝ่ายอาคาร</span><b>2</b>เปิดสมุดแล้วจดชื่อ<span class="note">จดพลาดหรือจดซ้ำได้ จึงชนกัน</span></div>
+<div class="step" style="grid-column:1;grid-row:4"><span class="who">เจ้าหน้าที่</span><b>3</b>ไปที่ห้อง<span class="note">บางครั้งพบว่ามีคนใช้อยู่</span></div>
+</div></div>
+<h3>ส่วนประกอบของระบบ</h3><div class="draw"><p class="quiet arrows">ตัวเลขบนลูกศรตรงกับรายการด้านล่าง</p><div class="map" data-links="[[&quot;n0&quot;, &quot;n2&quot;], [&quot;n1&quot;, &quot;n2&quot;], [&quot;n4&quot;, &quot;n2&quot;], [&quot;n2&quot;, &quot;n5&quot;], [&quot;n2&quot;, &quot;n3&quot;]]">
+<div class="zone"><h3>ของเดิมที่สำนักงาน</h3>
+<div class="node" data-node="n0"><strong>ระบบบุคลากร</strong>มีชื่อและรหัสของทุกคน ยังไม่รู้ว่าเชื่อมได้ไหม</div>
+<div class="node" data-node="n1"><strong>สมุดจองห้อง</strong>เลิกใช้หลังย้ายข้อมูล</div>
+</div>
+<div class="zone"><h3>สิ่งที่เราทำ บนเครื่องของสำนักงาน</h3>
+<div class="node" data-node="n2"><strong>ระบบจอง</strong>กันจองชน อนุมัติ</div>
+<div class="node" data-node="n3"><strong>รายงาน</strong>สรุปรายเดือน</div>
+</div>
+<div class="zone"><h3>คนใช้</h3>
+<div class="node" data-node="n4"><strong>มือถือและคอมพิวเตอร์</strong>จองและอนุมัติ</div>
+<div class="node" data-node="n5"><strong>จอหน้าห้อง</strong>บอกว่าห้องว่างไหม</div>
+</div>
+</div><ol class="links">
+<li>ระบบบุคลากร ถึง ระบบจอง: ตรวจว่าเป็นเจ้าหน้าที่จริง</li>
+<li>สมุดจองห้อง ถึง ระบบจอง: พิมพ์การจองล่วงหน้าเข้าครั้งเดียว</li>
+<li>มือถือและคอมพิวเตอร์ ถึง ระบบจอง: จอง ยกเลิก อนุมัติ</li>
+<li>ระบบจอง ถึง จอหน้าห้อง: ส่งสถานะห้อง</li>
+<li>ระบบจอง ถึง รายงาน: ประวัติการใช้ห้อง</li>
+</ol></div>
+</section><section id="not"><h2>อะไรไม่ต้องทำ</h2>
+<p>เอกสารไม่ได้เขียนว่าอะไรอยู่นอกขอบเขต ควรตกลงกับลูกค้าเป็นลายลักษณ์อักษร</p>
+<h3 style="margin-top:1rem">ยังไม่ชัดว่าต้องทำไหม</h3><ul><li><span class="ref">R10</span> แก้ระบบเพิ่มตามที่กรรมการเห็นสมควรโดยไม่คิดเงิน <span class="quiet">(D1 L41 · ยังไม่ยืนยัน)</span><br><span class="quiet">ยังตรวจรับไม่ได้ ขาด: ขอบเขตของคำว่าเห็นสมควร และจำนวนรอบที่แก้ได้</span></li><li><span class="ref">R17</span> คืนห้องให้คนอื่นเมื่อจองแล้วไม่มีใครมา <span class="quiet">(D1 L15, D1 L9 · เราตีความเอง · ยังไม่ยืนยัน)</span><br><span class="quiet">ตรวจรับ: จองแล้วไม่กดยืนยันว่ามาถึงภายในเวลาที่ตกลง ห้องกลับมาว่างเองและจอหน้าห้องเปลี่ยนตาม</span></li></ul>
+</section><section id="hidden"><h2>มีอะไรซ่อนอยู่</h2>
+<div class="rows">
+<div><h3>คำว่า<a class="term" href="#term-0" data-tip="ของตัวแรกที่ทำให้ดูก่อนของจริง">ต้นแบบ</a>ในงวดแรกคือเกือบทั้งระบบ <span class="ref" tabindex="0" data-tip="ต้นแบบภายใน 45 วันหลังเซ็นต้องใช้ได้จริงแล้วห้าข้อ: จองเองโดยรับ 500 คนพร้อมกัน กันจองชน อนุมัติ บัญชีเดียวกัน และจอหน้าห้องครบทุกห้อง จึงได้เงิน 30%">R11</span> <span class="ref" tabindex="0" data-tip="เข้าระบบด้วยบัญชีเดียวกับระบบบุคลากร และเราเป็นคนเชื่อม">R5</span> <span class="ref" tabindex="0" data-tip="มีจอหน้าห้องครบทั้ง 24 ห้อง เปลี่ยนสถานะทันทีเมื่อมีคนจอง พร้อมติดตั้ง">R6</span></h3><p>ภายใน 45 วันต้องใช้ได้จริงแล้วห้าข้อ รวมบัญชีของระบบบุคลากร จอครบทุกห้อง และรับ 500 คนพร้อมกัน ติดข้อเดียวก็ยังไม่ได้เงินงวดแรก</p><p><strong>ทำต่อ:</strong> ขอให้งวดแรกใช้บัญชีแยกและจอ 2 ห้องก่อน ถ้าสำนักงานไม่แก้เงื่อนไข ต้องคิดราคาตามที่เขียนไว้หรือไม่ยื่น</p></div>
+<div><h3>ระบบบุคลากรไม่มีผู้ดูแลแล้ว แต่เราต้องเป็นคนเชื่อม <span class="ref" tabindex="0" data-tip="ระบบบุคลากรให้ระบบอื่นตรวจบัญชีผู้ใช้ด้วยวิธีไหนได้บ้าง เช่น LDAP, SAML หรือยังไม่มีเลย">Q1</span> <span class="ref" tabindex="0" data-tip="เข้าระบบด้วยบัญชีเดียวกับระบบบุคลากร และเราเป็นคนเชื่อม">R5</span> <span class="ref" tabindex="0" data-tip="ราคาของเรารวมการเชื่อมบัญชีผ่าน LDAP หรือ SAML ที่สำนักงานเปิดไว้ให้ใช้ได้แล้ว ถ้าไม่มี งวดแรกใช้บัญชีแยกไปก่อน">S9</span></h3><p>ถ้าไม่มีใครเปิดทางให้ เราทำต่อไม่ได้ แต่ค่าปรับยังเดิน</p><p><strong>ทำต่อ:</strong> ถามวิธีเชื่อมก่อนเสนอราคา และเขียนในข้อเสนอว่าราคารวมแค่การเชื่อมแบบที่เปิดไว้แล้ว</p></div>
+<div><h3>จอหน้าห้องยังขาดอย่างน้อย 14 จอ และไม่มีใครพูดว่าใครซื้อ <span class="ref" tabindex="0" data-tip="จอหน้าห้องที่ยังขาดจาก 24 จอ สำนักงานจัดหาเอง หรือรวมอยู่ในราคาของเรา">Q3</span> <span class="ref" tabindex="0" data-tip="แท็บเล็ต 10 เครื่องที่มีอยู่ใช้หน้าห้องได้ จึงขาดอย่างน้อย 14 จอ เราแยกราคาจอและขายึดเป็นรายการของมันเอง">S10</span> <span class="ref" tabindex="0" data-tip="ราคารวมทุกอย่างต้องไม่เกิน 1,200,000 บาท รวม VAT แล้ว">R14</span></h3><p>วงเงินรวมค่าใช้จ่ายทั้งหมดไว้แล้ว ถ้าเงียบไว้จะตกเป็นของเรา และถ้าแท็บเล็ตเดิมใช้ไม่ได้ก็ต้องซื้อครบ 24</p><p><strong>ทำต่อ:</strong> ถามก่อนเสนอราคา และแยกค่าจอเป็นรายการของมันเอง</p></div>
+<div><h3>เราอาจยื่นไม่ได้ตั้งแต่ต้น <span class="ref" tabindex="0" data-tip="ผู้ยื่นต้องเป็นบริษัทไทยที่ไม่ถูกรัฐระงับการยื่นงาน เคยทำระบบให้รัฐในสัญญาเดียว 500,000 บาทขึ้นไปภายใน 3 ปี และยื่นภายใน 29 มกราคม 2570">R16</span></h3><p>ต้องเคยทำระบบให้รัฐในสัญญาเดียว 500,000 บาทขึ้นไปภายใน 3 ปี ไม่มีก็ตกคุณสมบัติโดยไม่มีใครดูราคา</p><p><strong>ทำต่อ:</strong> หาสัญญาที่เข้าเงื่อนไขให้เจอก่อนลงแรงกับเรื่องอื่น</p></div>
+<div><h3>กรรมการสั่งแก้เพิ่มได้ฟรีโดยไม่มีขอบเขต <span class="ref" tabindex="0" data-tip="แก้ระบบเพิ่มตามที่กรรมการเห็นสมควรโดยไม่คิดเงิน">R10</span> <span class="ref" tabindex="0" data-tip="การแก้เพิ่มโดยไม่คิดเงิน หมายถึงแก้สิ่งที่อยู่ในขอบเขตข้อ 4.1 ถึง 4.8 ให้ถูกต้อง ไม่เกินสองรอบ และไม่ใช่เพิ่มความสามารถใหม่">S2</span></h3><p>เพิ่มงานได้เรื่อย ๆ โดยเราปฏิเสธไม่ได้</p><p><strong>ทำต่อ:</strong> ขอเขียนให้ชัดว่าแก้เฉพาะสิ่งที่อยู่ในขอบเขต และไม่เกินสองรอบ</p></div>
+<div><h3>เป้าหมายลดห้องว่างเปล่า ไม่มีอยู่ในรายการงาน <span class="ref" tabindex="0" data-tip="คืนห้องให้คนอื่นเมื่อจองแล้วไม่มีใครมา">R17</span> <span class="ref" tabindex="0" data-tip="ถ้าจองแล้วไม่มีใครมาใน 15 นาที ให้ระบบคืนห้องให้คนอื่นเลยได้ไหม">Q5</span></h3><p>ตอนตรวจรับอาจถูกถามว่าทำไมไม่ดีขึ้น ทั้งที่ไม่มีข้อไหนสั่งให้ทำ</p><p><strong>ทำต่อ:</strong> เสนอการคืนห้องอัตโนมัติเป็นงานเสริมที่แยกราคา</p></div>
+<div><h3>ต้องมีคนพร้อมแก้ปัญหาทุกวันตลอดหนึ่งปี <span class="ref" tabindex="0" data-tip="ส่งช้าถูกปรับ 0.10% ต่อวัน ซึ่งสูงสุดราว 1,200 บาทต่อวัน และต้องรับประกัน 1 ปี แก้ให้ใช้ได้ใน 24 ชั่วโมง">R15</span> <span class="ref" tabindex="0" data-tip="การแก้ภายใน 24 ชั่วโมงนับรวมวันหยุด ครอบคลุมโปรแกรมและจอที่เราเป็นคนจัดหา">S12</span></h3><p>รับประกันต้องแก้ให้ใช้ได้ใน 24 ชั่วโมงหลังได้รับแจ้ง และไม่ได้ยกเว้นวันหยุด</p><p><strong>ทำต่อ:</strong> รวมค่าคนเฝ้าวันหยุดและจอสำรองไว้ในราคา</p></div>
+<div><h3>ผู้ประสานงานพูดว่า 60 วัน แต่ <a class="term" href="#term-1" data-tip="เอกสารที่ลูกค้าเขียนว่าต้องการอะไร จ่ายอย่างไร และใครยื่นได้">TOR</a> เขียน 90 วัน <span class="ref" tabindex="0" data-tip="ระบบต้องครบและเปิดใช้ภายใน 60 วันหรือ 90 วันหลังเซ็นสัญญา">Q2</span> <span class="ref" tabindex="0" data-tip="วันที่ระบบต้องครบ: TOR ให้ส่งมอบและติดตั้งภายใน 90 วันหลังเซ็น แต่ผู้ประสานงานขอเปิดใช้ใน 60 วัน งวดที่ 2 ได้เงิน 50%">R12</span></h3><p>ถ้าไม่ทักตอนนี้ ลูกค้าจะรู้สึกว่าเราส่งช้าทั้งที่ทำตามกำหนด</p><p><strong>ทำต่อ:</strong> ตอบกลับเป็นลายลักษณ์อักษรว่ายึดวันไหน</p></div>
+</div>
+<details><summary>เรื่องอื่นที่เอกสารไม่พูดถึง 9 ข้อ</summary><ul>
+<li><span class="ref">G1</span> ไม่บอกว่าใครอนุมัติห้องใหญ่ (ดู <span class="ref" tabindex="0" data-tip="ใครเป็นผู้อนุมัติห้องใหญ่ 4 ห้อง: คนเดียวทุกห้อง หรือแยกตามอาคาร">Q4</span>)</li>
+<li><span class="ref">G2</span> ไม่บอกว่าระบบบุคลากรเปิดให้ระบบอื่นตรวจบัญชีได้หรือไม่ (ดู <span class="ref" tabindex="0" data-tip="ระบบบุคลากรให้ระบบอื่นตรวจบัญชีผู้ใช้ด้วยวิธีไหนได้บ้าง เช่น LDAP, SAML หรือยังไม่มีเลย">Q1</span>)</li>
+<li><span class="ref">G3</span> ไม่บอกขนาดของ<a class="term" href="#term-9" data-tip="คอมพิวเตอร์ที่เปิดตลอดเพื่อให้คนอื่นเข้ามาใช้ระบบ">เครื่องแม่ข่าย</a>และใครดูแล (ดู <span class="ref" tabindex="0" data-tip="สำนักงานมีเครื่องแม่ข่ายพร้อมใช้ที่รับคน 500 คนพร้อมกันได้ และมีเจ้าหน้าที่ไอทีดูแล">S3</span>)</li>
+<li><span class="ref">G4</span> ไม่พูดถึงข้อมูลส่วนบุคคลของผู้จอง เช่น เก็บไว้นานแค่ไหน (ดู <span class="ref" tabindex="0" data-tip="เก็บชื่อผู้จองและประวัติการจองไว้หนึ่งปี แล้วลบส่วนที่บอกตัวบุคคล">S4</span>)</li>
+<li><span class="ref">G5</span> ไม่บอกว่าใครเดินสายไฟและยึดจอหน้าห้อง (ดู <span class="ref" tabindex="0" data-tip="สำนักงานเดินสายไฟและเครือข่ายถึงหน้าห้องเอง เรายึดจอและตั้งค่า">S5</span>)</li>
+<li><span class="ref">G6</span> ไม่บอกว่าถ้าการจองไม่ได้รับอนุมัติจะเกิดอะไรขึ้น (ดู <span class="ref" tabindex="0" data-tip="การจองที่ไม่ได้รับอนุมัติจะคืนห้องทันทีและแจ้งผู้จองพร้อมเหตุผล">S6</span>)</li>
+<li><span class="ref">G7</span> ไม่บอกว่าใครดูแลและอัปเดตระบบหลังหมดประกัน (ดู <span class="ref" tabindex="0" data-tip="หลังหมดประกัน สำนักงานดูแลเองหรือทำสัญญาดูแลแยก">S7</span>)</li>
+<li><span class="ref">G8</span> ไม่บอกว่า 24 ชั่วโมงของการรับประกันนับวันหยุดไหม และรวมจอหน้าห้องหรือไม่ (ดู <span class="ref" tabindex="0" data-tip="การแก้ภายใน 24 ชั่วโมงนับรวมวันหยุด ครอบคลุมโปรแกรมและจอที่เราเป็นคนจัดหา">S12</span>)</li>
+<li><span class="ref">G9</span> ไม่บอกว่าคำว่าทันทีบนจอหน้าห้องหมายถึงภายในกี่วินาที (ดู <span class="ref" tabindex="0" data-tip="คำว่าทันทีบนจอหน้าห้อง หมายถึงเปลี่ยนภายใน 1 นาที">S11</span>)</li>
+</ul></details>
+</section><section id="ask"><h2>ต้องถามอะไรลูกค้า</h2>
+<div class="rows">
+<div><h3><span class="ref">Q1</span> ระบบบุคลากรให้ระบบอื่นตรวจบัญชีผู้ใช้ด้วยวิธีไหนได้บ้าง เช่น <a class="term" href="#term-2" data-tip="วิธีมาตรฐานที่ให้โปรแกรมหนึ่งถามอีกระบบว่าชื่อกับรหัสนี้ถูกไหม">LDAP</a>, <a class="term" href="#term-3" data-tip="วิธีมาตรฐานอีกแบบ ที่พาผู้ใช้ไปเข้าระบบที่เดิมแล้วส่งกลับมา">SAML</a> หรือยังไม่มีเลย</h3><p><span class="must">ต้องได้คำตอบก่อนเสนอราคา</span> คำตอบมีผลต่อ ความยากของงวดแรก และว่าต้องจ้างบริษัทเดิมมาเปิดทางให้หรือไม่</p><ul><li>ถ้าตอบว่า มี LDAP หรือ SAML อยู่แล้ว: ใช้ตัวเชื่อมสำเร็จรูปได้ ความเสี่ยงของวันที่ 45 ลดลงมาก</li><li>ถ้าตอบว่า ไม่มี หรือไม่มีใครรู้: ขอให้งวดแรกใช้บัญชีแยกไปก่อน หรือให้สำนักงานจ้างบริษัทเดิมเปิดทาง ถ้าไม่ยอมทั้งสองทาง ควรคิดหนักว่าจะยื่นไหม</li></ul><p class="quiet">คนที่ตอบได้: ฝ่ายไอทีของสำนักงาน</p><p class="quiet">ระหว่างรอ เราถือว่า ราคาของเรารวมการเชื่อมบัญชีผ่าน LDAP หรือ SAML ที่สำนักงานเปิดไว้ให้ใช้ได้แล้ว ถ้าไม่มี งวดแรกใช้บัญชีแยกไปก่อน</p></div>
+<div><h3><span class="ref">Q2</span> ระบบต้องครบและเปิดใช้ภายใน 60 วันหรือ 90 วันหลังเซ็นสัญญา</h3><p><span class="must">ต้องได้คำตอบก่อนเสนอราคา</span> คำตอบมีผลต่อ จำนวนคนที่ต้องใช้และราคา</p><ul><li>ถ้าตอบว่า 90 วันตาม TOR: ทำตามแผนปกติ และบอกผู้ประสานงานให้ตรงกัน</li><li>ถ้าตอบว่า 60 วันให้ทันงานใหญ่: ขอเปิดเฉพาะการจองและการอนุมัติก่อน จอหน้าห้องตามมาทีหลัง และเขียนลงสัญญา</li></ul><p class="quiet">คนที่ตอบได้: คณะกรรมการตรวจรับ</p><p class="quiet">ระหว่างรอ เราถือว่า กำหนดส่งยึดตาม <a class="term" href="#term-1" data-tip="เอกสารที่ลูกค้าเขียนว่าต้องการอะไร จ่ายอย่างไร และใครยื่นได้">TOR</a> คือ 90 วันหลังเซ็น ส่วน 60 วันเป็นความต้องการที่ยังไม่ผูกพัน</p></div>
+<div><h3><span class="ref">Q3</span> จอหน้าห้องที่ยังขาดจาก 24 จอ สำนักงานจัดหาเอง หรือรวมอยู่ในราคาของเรา</h3><p><span class="must">ต้องได้คำตอบก่อนเสนอราคา</span> คำตอบมีผลต่อ ราคา และของที่ต้องสั่งก่อนวันที่ 45</p><ul><li>ถ้าตอบว่า สำนักงานจัดหาเอง: ขอรุ่นและวันส่งมอบจอเป็นลายลักษณ์อักษร เพราะงวดแรกของเราขึ้นกับมัน</li><li>ถ้าตอบว่า รวมในราคา: ขอดูแท็บเล็ต 10 เครื่องเดิมก่อนว่าใช้ได้ไหม แล้วขอราคาจอที่ขาดกับขายึด จึงตัดสินใจว่ายังคุ้มไหม</li></ul><p class="quiet">คนที่ตอบได้: ฝ่ายพัสดุของสำนักงาน</p><p class="quiet">ระหว่างรอ เราถือว่า แท็บเล็ต 10 เครื่องที่มีอยู่ใช้หน้าห้องได้ จึงขาดอย่างน้อย 14 จอ เราแยกราคาจอและขายึดเป็นรายการของมันเอง</p></div>
+<div><h3><span class="ref">Q4</span> ใครเป็นผู้อนุมัติห้องใหญ่ 4 ห้อง: คนเดียวทุกห้อง หรือแยกตามอาคาร</h3><p>คำตอบมีผลต่อ หน้าจออนุมัติและคนที่ต้องอบรม</p><ul><li>ถ้าตอบว่า คนเดียวทุกห้อง: ตั้งค่าง่าย แต่ต้องถามต่อว่าใครแทนเมื่อเขาลา</li><li>ถ้าตอบว่า แยกตามอาคาร: ต้องแยกสิทธิ์ผู้อนุมัติตามอาคาร และถามว่าใครแทนใครได้</li></ul><p class="quiet">คนที่ตอบได้: ฝ่ายอาคาร</p></div>
+<div><h3><span class="ref">Q5</span> ถ้าจองแล้วไม่มีใครมาใน 15 นาที ให้ระบบคืนห้องให้คนอื่นเลยได้ไหม</h3><p>คำตอบมีผลต่อ วิธีใช้จอหน้าห้องและกติกาที่ต้องประกาศ</p><ul><li>ถ้าตอบว่า ได้: เสนอเป็นงานเสริมที่แยกราคา ผู้จองต้องกดที่จอเมื่อมาถึง และรายงานนับได้ว่าไม่มากี่ครั้ง</li><li>ถ้าตอบว่า ไม่ได้ ผู้บริหารมาสายบ่อย: ตัดออก แล้วขอให้สำนักงานรับทราบว่าเป้าหมายข้อนี้ไม่ได้มาจากระบบ</li></ul><p class="quiet">คนที่ตอบได้: ฝ่ายอาคาร</p><p class="quiet">ระหว่างรอ เราถือว่า ถ้าไม่กดยืนยันว่ามาถึงใน 15 นาที ระบบคืนห้องให้คนอื่น</p></div>
+</div>
+<h3 style="margin-top:1.5rem">ขอให้ลูกค้ายืนยัน</h3><p>เรื่องที่เราเข้าใจแบบนี้ ส่งไปพร้อมคำถามเพื่อให้ลูกค้าทักถ้าไม่ตรง</p><ul>
+<li><span class="ref">S1</span> กำหนดส่งยึดตาม TOR คือ 90 วันหลังเซ็น ส่วน 60 วันเป็นความต้องการที่ยังไม่ผูกพัน<br><span class="quiet">ถ้าผิด: เวลาทำงานหายไปหนึ่งในสาม ต้องเพิ่มคนหรือตัดงานออก และต้องคิดราคาใหม่</span></li>
+<li><span class="ref">S2</span> การแก้เพิ่มโดยไม่คิดเงิน หมายถึงแก้สิ่งที่อยู่ในขอบเขตข้อ 4.1 ถึง 4.8 ให้ถูกต้อง ไม่เกินสองรอบ และไม่ใช่เพิ่มความสามารถใหม่<br><span class="quiet">ถ้าผิด: งานไม่มีจุดจบ และเราไม่มีสิทธิ์คิดเงินเพิ่ม</span></li>
+<li><span class="ref">S3</span> สำนักงานมี<a class="term" href="#term-9" data-tip="คอมพิวเตอร์ที่เปิดตลอดเพื่อให้คนอื่นเข้ามาใช้ระบบ">เครื่องแม่ข่าย</a>พร้อมใช้ที่รับคน 500 คนพร้อมกันได้ และมีเจ้าหน้าที่ไอทีดูแล<br><span class="quiet">ถ้าผิด: ค่าเครื่องต้องรวมอยู่ในราคาของเรา</span></li>
+<li><span class="ref">S4</span> เก็บชื่อผู้จองและประวัติการจองไว้หนึ่งปี แล้วลบส่วนที่บอกตัวบุคคล<br><span class="quiet">ถ้าผิด: รายงานย้อนหลังหรือวิธีลบข้อมูลต้องเปลี่ยน</span></li>
+<li><span class="ref">S5</span> สำนักงานเดินสายไฟและเครือข่ายถึงหน้าห้องเอง เรายึดจอและตั้งค่า<br><span class="quiet">ถ้าผิด: ต้องจ้างช่างไฟ 24 จุดใน 3 อาคาร</span></li>
+<li><span class="ref">S9</span> ราคาของเรารวมการเชื่อมบัญชีผ่าน LDAP หรือ SAML ที่สำนักงานเปิดไว้ให้ใช้ได้แล้ว ถ้าไม่มี งวดแรกใช้บัญชีแยกไปก่อน<br><span class="quiet">ถ้าผิด: ต้องจ้างบริษัทเดิมหรือเขียนตัวเชื่อมเอง ซึ่งยังตีราคาไม่ได้</span></li>
+<li><span class="ref">S10</span> แท็บเล็ต 10 เครื่องที่มีอยู่ใช้หน้าห้องได้ จึงขาดอย่างน้อย 14 จอ เราแยกราคาจอและขายึดเป็นรายการของมันเอง<br><span class="quiet">ถ้าผิด: ต้องซื้อใหม่ได้ถึง 24 จอ</span></li>
+<li><span class="ref">S11</span> คำว่าทันทีบนจอหน้าห้อง หมายถึงเปลี่ยนภายใน 1 นาที<br><span class="quiet">ถ้าผิด: ถ้าต้องเป็นวินาที ต้องเปลี่ยนวิธีส่งข้อมูลไปที่จอ</span></li>
+<li><span class="ref">S12</span> การแก้ภายใน 24 ชั่วโมงนับรวมวันหยุด ครอบคลุมโปรแกรมและจอที่เราเป็นคนจัดหา<br><span class="quiet">ถ้าผิด: ถ้ารวมแท็บเล็ตเดิมของสำนักงานด้วย ต้องมีเครื่องสำรอง</span></li>
+</ul>
+<button type="button" data-copy="1. ระบบบุคลากรให้ระบบอื่นตรวจบัญชีผู้ใช้ด้วยวิธีไหนได้บ้าง เช่น LDAP, SAML หรือยังไม่มีเลย
+2. ระบบต้องครบและเปิดใช้ภายใน 60 วันหรือ 90 วันหลังเซ็นสัญญา
+3. จอหน้าห้องที่ยังขาดจาก 24 จอ สำนักงานจัดหาเอง หรือรวมอยู่ในราคาของเรา
+4. ใครเป็นผู้อนุมัติห้องใหญ่ 4 ห้อง: คนเดียวทุกห้อง หรือแยกตามอาคาร
+5. ถ้าจองแล้วไม่มีใครมาใน 15 นาที ให้ระบบคืนห้องให้คนอื่นเลยได้ไหม
+
+เรื่องที่เราเข้าใจตามนี้ ถ้าไม่ตรงช่วยแจ้งด้วย
+- กำหนดส่งยึดตาม TOR คือ 90 วันหลังเซ็น ส่วน 60 วันเป็นความต้องการที่ยังไม่ผูกพัน
+- การแก้เพิ่มโดยไม่คิดเงิน หมายถึงแก้สิ่งที่อยู่ในขอบเขตข้อ 4.1 ถึง 4.8 ให้ถูกต้อง ไม่เกินสองรอบ และไม่ใช่เพิ่มความสามารถใหม่
+- สำนักงานมีเครื่องแม่ข่ายพร้อมใช้ที่รับคน 500 คนพร้อมกันได้ และมีเจ้าหน้าที่ไอทีดูแล
+- เก็บชื่อผู้จองและประวัติการจองไว้หนึ่งปี แล้วลบส่วนที่บอกตัวบุคคล
+- สำนักงานเดินสายไฟและเครือข่ายถึงหน้าห้องเอง เรายึดจอและตั้งค่า
+- ราคาของเรารวมการเชื่อมบัญชีผ่าน LDAP หรือ SAML ที่สำนักงานเปิดไว้ให้ใช้ได้แล้ว ถ้าไม่มี งวดแรกใช้บัญชีแยกไปก่อน
+- แท็บเล็ต 10 เครื่องที่มีอยู่ใช้หน้าห้องได้ จึงขาดอย่างน้อย 14 จอ เราแยกราคาจอและขายึดเป็นรายการของมันเอง
+- คำว่าทันทีบนจอหน้าห้อง หมายถึงเปลี่ยนภายใน 1 นาที
+- การแก้ภายใน 24 ชั่วโมงนับรวมวันหยุด ครอบคลุมโปรแกรมและจอที่เราเป็นคนจัดหา">คัดลอกทั้งหมดไปส่งลูกค้า</button>
+</section><section id="assume"><h2>เราถือว่าอะไรจริงไปก่อน</h2>
+<p>เอกสารไม่ได้บอกเรื่องเหล่านี้ เราเลือกคำตอบที่น่าจะใช่ไปก่อน ถ้าข้อไหนผิด งานจะเปลี่ยนตามที่เขียนไว้</p>
+<ul>
+<li><span class="ref">S6</span> การจองที่ไม่ได้รับอนุมัติจะคืนห้องทันทีและแจ้งผู้จองพร้อมเหตุผล<br><span class="quiet">ถ้าผิด: ต้องเพิ่มขั้นตอน เช่น เสนอห้องอื่นให้</span></li>
+<li><span class="ref">S7</span> หลังหมดประกัน สำนักงานดูแลเองหรือทำสัญญาดูแลแยก<br><span class="quiet">ถ้าผิด: ค่าดูแลระยะยาวต้องรวมอยู่ในราคานี้</span></li>
+</ul>
+<p class=quiet>อีก 10 ข้ออยู่ในคำถามและเรื่องที่ขอให้ลูกค้ายืนยันด้านบน</p>
+</section><section id="before"><h2>เคยมีใครทำไหม</h2>
+<h3 style="margin-top:1.5rem">งานของทีมเราที่ใช้ต่อได้</h3><div class="rows">
+<div><h3>ระบบจองรถส่วนกลาง (งานสมมติ)</h3><p>เจ้าหน้าที่เข้าใช้ด้วยบัญชีองค์กรและจองรถเอง ใช้งานจริงอยู่<span class="cite" tabindex="0" data-tip="ทีมเคยทำระบบจองรถส่วนกลางที่เข้าใช้ด้วยบัญชีองค์กรผ่าน LDAP ใช้งานจริงอยู่ (งานนี้แต่งขึ้นเพื่อเป็นตัวอย่าง) (ตรวจ 2026-12-25) ที่มา: repo:server-b:/srv/example/car-booking">C10</span></p><p><strong>เอามาใช้ได้:</strong> หยิบวิธีตั้งค่าการเชื่อมบัญชีมาใช้ได้ ถ้าสำนักงานมี <a class="term" href="#term-2" data-tip="วิธีมาตรฐานที่ให้โปรแกรมหนึ่งถามอีกระบบว่าชื่อกับรหัสนี้ถูกไหม">LDAP</a></p></div>
+</div>
+<h3 style="margin-top:1.5rem">คนอื่นที่เคยทำ</h3><div class="rows">
+<div><h3><a class="term" href="#term-6" data-tip="โปรแกรมจองห้องประชุมที่เปิดให้ใครก็นำไปใช้และแก้ได้">MRBS</a></h3><p>ระบบจองห้องประชุมแบบเปิดที่เกิดจากคนเบื่อสมุดจองที่โต๊ะต้อนรับ แต่เพิ่งแก้เรื่องจองชนเมื่อธันวาคม 2569<a class="cite" href="https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/README.md" target="_blank" rel="noopener" data-tip="MRBS เป็นระบบจองห้องประชุมแบบเปิด ใช้ฟรีภายใต้สัญญาอนุญาต GPL ผู้สร้างเล่าว่าเริ่มทำเพราะเบื่อสมุดจองห้องที่ช้า แก้ยาก และอยู่แค่ที่โต๊ะต้อนรับ (ตรวจ 2026-12-25)">C20</a><a class="cite" href="https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md" target="_blank" rel="noopener" data-tip="MRBS เคยมีบั๊กจองห้องซ้ำ และแก้แล้วในรุ่น 1.13.3 เมื่อ 12 ธันวาคม 2569 โดยให้คนที่กดทีหลังรอจนคนแรกบันทึกเสร็จก่อน รุ่นล่าสุดคือ 1.14.2 (ตรวจ 2026-12-25)">C21</a></p><p><strong>เอามาใช้ได้:</strong> ของที่มีคนใช้อยู่แล้วก็ยังพลาดเรื่องนี้ได้ จึงต้องทดสอบด้วยคำขอพร้อมกันเอง</p></div>
+<div><h3><a class="term" href="#term-5" data-tip="โปรแกรมจองห้องที่เปิดให้ใครก็นำไปใช้และแก้ได้">LibreBooking</a></h3><p>ระบบจองห้องแบบเปิดที่คืนห้องอัตโนมัติได้ แต่รายงานเรื่องจองชนถูกปิดโดยไม่ได้แก้ และรุ่นก่อน 8.0.0 มีช่องโหว่ 11 เรื่อง<a class="cite" href="https://github.com/LibreBooking/librebooking/issues/147" target="_blank" rel="noopener" data-tip="LibreBooking มีรายงานตั้งแต่ปี 2565 ว่าสองคนกดจองพร้อมกันแล้วขึ้นว่าสำเร็จทั้งคู่ เรื่องถูกปิดอัตโนมัติในปี 2568 เพราะไม่มีความเคลื่อนไหว ไม่ใช่เพราะแก้แล้ว (ตรวจ 2026-12-25)">C24</a><a class="cite" href="https://librebooking.readthedocs.io/en/latest/ADMINISTRATION.html" target="_blank" rel="noopener" data-tip="LibreBooking คืนห้องเองได้เมื่อผู้จองไม่ยืนยันว่ามาถึงภายในเวลาที่กำหนด (ตรวจ 2026-12-25)">C25</a><a class="cite" href="https://github.com/LibreBooking/librebooking/blob/main/README.md" target="_blank" rel="noopener" data-tip="LibreBooking รุ่น 8.0.0 แก้ช่องโหว่ความปลอดภัย 11 เรื่องที่กระทบทุกรุ่นก่อนหน้า และผู้พัฒนาจะไม่แก้ให้รุ่นเก่า (ตรวจ 2026-12-25)">C26</a></p><p><strong>เอามาใช้ได้:</strong> ความสามารถเยอะกว่าไม่ได้แปลว่าเหมาะกว่า และของฟรีต้องมีคนคอยอัปเดต</p></div>
+</div>
+<p>ที่ที่ยังไม่ได้ค้น อาจมีงานเก่าอยู่อีก: server-c (ต่อไม่ติดในวันที่ค้น)</p>
+</section><section id="build"><h2>ควรพัฒนาอย่างไร</h2>
+<p class=lead>ปรับจาก <a class="term" href="#term-6" data-tip="โปรแกรมจองห้องประชุมที่เปิดให้ใครก็นำไปใช้และแก้ได้">MRBS</a> ที่มีอยู่แล้ว</p>
+<p>เลือกทางนี้เพราะ งวดแรกมีเวลาแค่ 45 วัน และระบบนี้มีเกือบครบแล้ว: จองผ่านเว็บ อนุมัติ หน้าสำหรับจอหน้าห้อง และตัวเชื่อมบัญชี ที่สำคัญคือแก้เรื่องจองชนเมื่อกดพร้อมกันแล้ว ซึ่ง <a class="term" href="#term-5" data-tip="โปรแกรมจองห้องที่เปิดให้ใครก็นำไปใช้และแก้ได้">LibreBooking</a> ที่มีความสามารถมากกว่ายังไม่ได้แก้</p>
+<p>ข้อเสียที่ต้องรับ: ต้องแปลไทยอีกเกือบครึ่ง ต้องเขียนส่วนคืนห้องเองถ้าสำนักงานต้องการ และต้องตามอัปเดตไปตลอด เพราะตัวแก้จองชนเพิ่งออกมาไม่ถึงเดือน</p>
+<div class="table"><table><tr><th>ใช้ทำอะไร</th><th>เลือก</th><th>เพราะ</th></tr>
+<tr><td>จองห้อง อนุมัติ และรายงาน <span class="ref" tabindex="0" data-tip="เจ้าหน้าที่จองห้องเองผ่านเว็บ ใช้ได้ทั้งคอมพิวเตอร์และมือถือ">R1</span> <span class="ref" tabindex="0" data-tip="ห้องใหญ่ 4 ห้องต้องมีคนอนุมัติก่อน">R4</span> <span class="ref" tabindex="0" data-tip="รายงานการใช้ห้องรายเดือน เปิดใน Excel ได้">R7</span></td><td><strong>MRBS 1.14.2 ขึ้นไป</strong></td><td>มีอยู่แล้ว ห้ามใช้รุ่นก่อน 1.13.3 เพราะยังจองชนได้<a class="cite" href="https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md" target="_blank" rel="noopener" data-tip="MRBS เคยมีบั๊กจองห้องซ้ำ และแก้แล้วในรุ่น 1.13.3 เมื่อ 12 ธันวาคม 2569 โดยให้คนที่กดทีหลังรอจนคนแรกบันทึกเสร็จก่อน รุ่นล่าสุดคือ 1.14.2 (ตรวจ 2026-12-25)">C21</a><a class="cite" href="https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/lang/lang.th" target="_blank" rel="noopener" data-tip="MRBS ตั้งให้การจองต้องรออนุมัติได้ และผู้อนุมัติให้เหตุผลได้เมื่อไม่อนุมัติ แปลไทยแล้ว 331 จาก 616 ข้อความ นับจากไฟล์ภาษาไทยเทียบกับไฟล์อังกฤษ (ตรวจ 2026-12-25)">C22</a></td></tr>
+<tr><td>จอหน้าห้อง <span class="ref" tabindex="0" data-tip="มีจอหน้าห้องครบทั้ง 24 ห้อง เปลี่ยนสถานะทันทีเมื่อมีคนจอง พร้อมติดตั้ง">R6</span></td><td><strong>หน้าสำหรับจอของ MRBS</strong></td><td>แท็บเล็ตเปิดหน้าเว็บค้างไว้ ไม่ต้องเขียนแอป แต่ต้องตั้งให้ดึงข้อมูลเร็วกว่าค่าเริ่มต้น<a class="cite" href="https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/systemdefaults.inc.php" target="_blank" rel="noopener" data-tip="MRBS มีหน้าสำหรับจอหน้าห้อง ค่าเริ่มต้นดึงข้อมูลใหม่ทุก 5 นาที และตั้งให้เร็วกว่านั้นได้ (ตรวจ 2026-12-25)">C23</a></td></tr>
+<tr><td>บัญชีผู้ใช้ <span class="ref" tabindex="0" data-tip="เข้าระบบด้วยบัญชีเดียวกับระบบบุคลากร และเราเป็นคนเชื่อม">R5</span></td><td><strong>ตัวเชื่อม <a class="term" href="#term-2" data-tip="วิธีมาตรฐานที่ให้โปรแกรมหนึ่งถามอีกระบบว่าชื่อกับรหัสนี้ถูกไหม">LDAP</a> หรือ <a class="term" href="#term-3" data-tip="วิธีมาตรฐานอีกแบบ ที่พาผู้ใช้ไปเข้าระบบที่เดิมแล้วส่งกลับมา">SAML</a> ที่มีมาให้</strong></td><td>เลือกตามที่ระบบบุคลากรรองรับ ทีมเคยใช้ LDAP แล้ว<a class="cite" href="https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/AUTHENTICATION.md" target="_blank" rel="noopener" data-tip="MRBS ให้ผู้ใช้เข้าระบบด้วยบัญชีจากระบบอื่นได้หลายแบบ รวมถึง LDAP และ SAML แต่แบบหลังต้องติดตั้งโปรแกรมเสริมบนเครื่องเดียวกัน (ตรวจ 2026-12-25)">C27</a><span class="cite" tabindex="0" data-tip="ทีมเคยทำระบบจองรถส่วนกลางที่เข้าใช้ด้วยบัญชีองค์กรผ่าน LDAP ใช้งานจริงอยู่ (งานนี้แต่งขึ้นเพื่อเป็นตัวอย่าง) (ตรวจ 2026-12-25) ที่มา: repo:server-b:/srv/example/car-booking">C10</span></td></tr>
+<tr><td>กันจองชนและรับ 500 คน <span class="ref" tabindex="0" data-tip="รองรับคนใช้พร้อมกัน 500 คน">R2</span> <span class="ref" tabindex="0" data-tip="ห้องเดียวกันเวลาทับกันจองได้รายเดียวเสมอ">R3</span></td><td><strong>ตัวกันของ MRBS ที่ผ่านการทดสอบคำขอพร้อมกัน</strong></td><td>มีคนแก้ไว้แล้วแต่เพิ่งออก จึงต้องพิสูจน์เอง ไม่ใช่เชื่อประกาศ<a class="cite" href="https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md" target="_blank" rel="noopener" data-tip="MRBS เคยมีบั๊กจองห้องซ้ำ และแก้แล้วในรุ่น 1.13.3 เมื่อ 12 ธันวาคม 2569 โดยให้คนที่กดทีหลังรอจนคนแรกบันทึกเสร็จก่อน รุ่นล่าสุดคือ 1.14.2 (ตรวจ 2026-12-25)">C21</a></td></tr>
+<tr><td>คืนห้องเมื่อไม่มีใครมา <span class="ref" tabindex="0" data-tip="คืนห้องให้คนอื่นเมื่อจองแล้วไม่มีใครมา">R17</span></td><td><strong>เขียนเพิ่มเอง แยกเป็นราคาเสริม</strong></td><td>ไม่พบใน MRBS และสำนักงานยังไม่ได้ตกลง <span class=quiet>(ความเห็นของเรา ไม่ได้ค้นยืนยัน)</span></td></tr>
+</table></div>
+<p>จะเปลี่ยนใจเมื่อ ทดสอบแล้วยังจองชนได้ หรือรับ 500 คนพร้อมกันบนเครื่องของสำนักงานไม่ไหว</p>
+<h3>ทางอื่นที่ดูแล้ว</h3><ul>
+<li><strong>ปรับจาก LibreBooking</strong> <span class="must">ไม่ผ่าน (ติดข้อ <span class="ref" tabindex="0" data-tip="ห้องเดียวกันเวลาทับกันจองได้รายเดียวเสมอ">R3</span>)</span> คืนห้องอัตโนมัติได้ แต่ยังไม่มีการแก้เรื่องจองชนเมื่อกดพร้อมกัน<a class="cite" href="https://github.com/LibreBooking/librebooking/issues/147" target="_blank" rel="noopener" data-tip="LibreBooking มีรายงานตั้งแต่ปี 2565 ว่าสองคนกดจองพร้อมกันแล้วขึ้นว่าสำเร็จทั้งคู่ เรื่องถูกปิดอัตโนมัติในปี 2568 เพราะไม่มีความเคลื่อนไหว ไม่ใช่เพราะแก้แล้ว (ตรวจ 2026-12-25)">C24</a><a class="cite" href="https://librebooking.readthedocs.io/en/latest/ADMINISTRATION.html" target="_blank" rel="noopener" data-tip="LibreBooking คืนห้องเองได้เมื่อผู้จองไม่ยืนยันว่ามาถึงภายในเวลาที่กำหนด (ตรวจ 2026-12-25)">C25</a><a class="cite" href="https://github.com/LibreBooking/librebooking/blob/main/README.md" target="_blank" rel="noopener" data-tip="LibreBooking รุ่น 8.0.0 แก้ช่องโหว่ความปลอดภัย 11 เรื่องที่กระทบทุกรุ่นก่อนหน้า และผู้พัฒนาจะไม่แก้ให้รุ่นเก่า (ตรวจ 2026-12-25)">C26</a></li>
+<li><strong>เขียนใหม่ทั้งระบบ</strong> คุมได้ทุกอย่างและกันจองชนได้ที่<a class="term" href="#term-8" data-tip="ที่เก็บข้อมูลทั้งหมดของระบบ">ฐานข้อมูล</a> แต่ห้าข้อของงวดแรกต้องเขียนเองทั้งหมดใน 45 วัน<a class="cite" href="https://www.postgresql.org/docs/current/rangetypes.html" target="_blank" rel="noopener" data-tip="ฐานข้อมูล PostgreSQL ตั้งกฎให้ปฏิเสธการจองห้องเดียวกันที่เวลาทับกันได้เอง คู่มือยกตัวอย่างเป็นการจองห้องพอดี (ตรวจ 2026-12-25)">C30</a></li>
+<li><strong>เช่าระบบปฏิทินบนคลาวด์</strong> <span class="must">ไม่ผ่าน (ติดข้อ <span class="ref" tabindex="0" data-tip="ติดตั้งบนเครื่องของสำนักงาน ข้อมูลห้ามอยู่ข้างนอก">R8</span>)</span> </li>
+</ul>
+</section><section id="hard"><h2>ยากแค่ไหน ควรลองอะไรก่อน</h2>
+<p>ปานกลาง ตัวจองห้องมีของสำเร็จให้ใช้ ความยากอยู่ที่สองเรื่อง คือบัญชีผู้ใช้ของระบบที่ไม่มีผู้ดูแลแล้ว และเวลา 45 วันแรกที่ต้องได้เกือบทั้งระบบ</p>
+<p>ส่วนที่ยากที่สุด: ตัวกันจองชน, บัญชีเดียวกับระบบบุคลากร</p>
+<div class="story"><h3>ลองก่อนลงแรงทั้งหมด</h3><p>ติดตั้งจริงหนึ่งเครื่อง แล้วส่งคำขอจองห้องเดียวกันเวลาเดียวกันพร้อมกัน 500 คำขอ ต้องสำเร็จแค่หนึ่ง ทำก่อนเสนอราคา</p></div>
+</section><section id="terms"><h2>ศัพท์ที่เจอในงานนี้</h2>
+<dl class="terms">
+<dt id="term-0">ต้นแบบ</dt><dd>ของตัวแรกที่ทำให้ดูก่อนของจริง<br><span class="quiet">ในงานนี้: ต้องใช้งานได้จริงห้าข้อ ไม่ใช่แค่ภาพหน้าจอ</span></dd>
+<dt id="term-1">TOR</dt><dd>เอกสารที่ลูกค้าเขียนว่าต้องการอะไร จ่ายอย่างไร และใครยื่นได้<br><span class="quiet">ในงานนี้: ยังไม่ใช่สัญญา แต่จะกลายเป็นส่วนหนึ่งของสัญญา</span></dd>
+<dt id="term-2">LDAP</dt><dd>วิธีมาตรฐานที่ให้โปรแกรมหนึ่งถามอีกระบบว่าชื่อกับรหัสนี้ถูกไหม<br><span class="quiet">ในงานนี้: ถ้าระบบบุคลากรมี เราเชื่อมได้ง่าย</span></dd>
+<dt id="term-3">SAML</dt><dd>วิธีมาตรฐานอีกแบบ ที่พาผู้ใช้ไปเข้าระบบที่เดิมแล้วส่งกลับมา<br><span class="quiet">ในงานนี้: ใช้แทน LDAP ได้</span></dd>
+<dt id="term-4">GPL</dt><dd>สัญญาอนุญาตที่ให้ใช้และแก้โปรแกรมได้ฟรี แต่ถ้าส่งต่อให้คนอื่นต้องให้โค้ดไปด้วยตามเงื่อนไขเดิม<br><span class="quiet">ในงานนี้: เราส่งโค้ดที่แก้ให้สำนักงานได้ และต้องบอกเรื่องนี้ก่อน</span></dd>
+<dt id="term-5">LibreBooking</dt><dd>โปรแกรมจองห้องที่เปิดให้ใครก็นำไปใช้และแก้ได้<br><span class="quiet">ในงานนี้: ทางเลือกที่ตกเพราะเรื่องจองชน</span></dd>
+<dt id="term-6">MRBS</dt><dd>โปรแกรมจองห้องประชุมที่เปิดให้ใครก็นำไปใช้และแก้ได้<br><span class="quiet">ในงานนี้: ฐานที่แนะนำให้เริ่ม</span></dd>
+<dt id="term-7">PostgreSQL</dt><dd>โปรแกรมเก็บข้อมูลที่ใช้ฟรี<br><span class="quiet">ในงานนี้: ทางสำรองถ้าต้องเขียนเอง</span></dd>
+<dt id="term-8">ฐานข้อมูล</dt><dd>ที่เก็บข้อมูลทั้งหมดของระบบ<br><span class="quiet">ในงานนี้: เก็บว่าใครจองห้องไหนเมื่อไร</span></dd>
+<dt id="term-9">เครื่องแม่ข่าย</dt><dd>คอมพิวเตอร์ที่เปิดตลอดเพื่อให้คนอื่นเข้ามาใช้ระบบ<br><span class="quiet">ในงานนี้: เป็นของสำนักงาน ไม่ใช่ของเรา</span></dd>
+<dt id="term-10">VAT</dt><dd>ภาษีมูลค่าเพิ่ม<br><span class="quiet">ในงานนี้: รวมอยู่ในวงเงินแล้ว</span></dd>
+</dl>
+</section><section id="source"><h2>ที่มาของหน้านี้</h2>
+<ul>
+<li>D1 tor.md ฉบับ 1 ไม่ระบุวันที่</li>
+<li>D2 chat.md ไม่ระบุฉบับ วันที่ 2026-12-21</li>
+<li>ตรวจทานแล้วโดย AI อีกตัวที่ไม่ได้เขียนหน้านี้</li></ul><p>อยากเข้าใจข้อไหนลึกกว่านี้ พิมพ์ในแชทได้เลย เช่น "อธิบาย R5" หรือ "ทำไมต้องถาม Q2" รายละเอียดครบทุกข้ออยู่ใน BRIEF.md</p></section>
+</div><script>
+(function(){
+if(window.self===window.top)document.documentElement.classList.add('solo');
+var root=document.querySelector('.ov'),NS='http://www.w3.org/2000/svg',serial=0;
+function add(parent,name,facts){var e=document.createElementNS(NS,name);for(var k in facts)e.setAttribute(k,facts[k]);
+parent.appendChild(e);return e}
+function canvas(box,cls){var s=add(box,'svg',{'aria-hidden':'true','class':cls||''}),id='head'+(++serial),
+d=add(s,'defs',{}),m=add(d,'marker',{id:id,viewBox:'0 0 8 8',refX:7,refY:4,markerWidth:7,markerHeight:7,orient:'auto'});
+add(m,'path',{d:'M0 0L8 4L0 8z'});return{svg:s,head:'url(#'+id+')'}}
+function place(box,e){var a=box.getBoundingClientRect(),b=e.getBoundingClientRect();
+return{l:b.left-a.left,r:b.right-a.left,t:b.top-a.top,b:b.bottom-a.top,x:(b.left+b.right)/2-a.left,y:(b.top+b.bottom)/2-a.top}}
+function clear(box){box.querySelectorAll(':scope>svg').forEach(function(s){s.remove()})}
+function flow(box){clear(box);var c=canvas(box),steps=box.querySelectorAll('.step');
+for(var i=0;i+1<steps.length;i++){var a=place(box,steps[i]),b=place(box,steps[i+1]),m=(a.b+b.t)/2,
+g=b.x>a.x?1:-1,q=Math.min(8,Math.abs(b.x-a.x)/2,(b.t-a.b)/2);
+add(c.svg,'path',{'marker-end':c.head,d:Math.abs(a.x-b.x)<2?'M'+a.x+' '+a.b+'V'+(b.t-1):
+'M'+a.x+' '+a.b+'V'+(m-q)+'Q'+a.x+' '+m+' '+(a.x+g*q)+' '+m+'H'+(b.x-g*q)+'Q'+b.x+' '+m+' '+b.x+' '+(m+q)+'V'+(b.t-1)})}}
+function map(box){clear(box);if(getComputedStyle(box).flexDirection==='column')return;var c=canvas(box),top=canvas(box,'top'),used={},spots=[],
+steps=[.5,.45,.55,.4,.6,.35,.65,.3,.7,.25,.75,.2,.8,.15,.85,.1,.9,.06,.94],
+boxes=Array.prototype.map.call(box.querySelectorAll('.node'),function(x){return place(box,x)}),left=boxes[0].l,
+links=JSON.parse(box.dataset.links).map(function(l){var a=place(box,box.querySelector('[data-node="'+l[0]+'"]')),
+b=place(box,box.querySelector('[data-node="'+l[1]+'"]'));
+var way=b.l>=a.r?['r','l']:a.l>=b.r?['l','r']:b.t>=a.b?['b','t']:['t','b'];
+if(way[0]==='b'||way[0]==='t'){var hi=Math.min(a.b,b.b),lo=Math.max(a.t,b.t);
+if(boxes.some(function(x){return x.t>=hi&&x.b<=lo&&x.l<a.r&&x.r>a.l}))way=a.l>left+9?['l','l']:['r','r']}
+return{a:a,b:b,p:[l[0]+way[0],l[1]+way[1]],way:way}});
+links.forEach(function(k){k.p.forEach(function(p){used[p]=used[p]||{n:0,i:0};used[p].n++})});
+links.forEach(function(k,n){function port(r,side,key){var u=used[key],f=(++u.i)/(u.n+1);
+return side==='r'||side==='l'?[r[side],r.t+(r.b-r.t)*f]:[r.l+(r.r-r.l)*f,r[side]]}
+var s=port(k.a,k.way[0],k.p[0]),e=port(k.b,k.way[1],k.p[1]),flat=k.way[0]==='r'||k.way[0]==='l',
+o=k.way[0]==='r'||k.way[0]==='b'?1:-1,around=k.way[0]===k.way[1],
+w=around?40:Math.max(14,Math.abs(flat?e[0]-s[0]:e[1]-s[1])/2),z=around?-o:o,
+p=[s,flat?[s[0]+o*w,s[1]]:[s[0],s[1]+o*w],flat?[e[0]-z*w,e[1]]:[e[0],e[1]-z*w],e];
+var d='M'+p[0]+'C'+p[1]+' '+p[2]+' '+p[3],
+line=add(c.svg,'path',{'marker-end':c.head,d:d}),size=line.getTotalLength();
+function at(t){var q=line.getPointAtLength(t*size);return[q.x,q.y]}
+function free(q,gap){return boxes.every(function(b){return q[0]<b.l-gap||q[0]>b.r+gap||q[1]<b.t-gap||q[1]>b.b+gap})}
+var lo=Math.min(s[0],e[0]),hi=Math.max(s[0],e[0]),mid=boxes.filter(function(x){return x.l>lo+9&&x.r<hi-9});
+if(flat&&!around&&mid.length&&!steps.slice(1,-1).every(function(t){var q=at(t);return mid.every(function(b){
+return q[0]<b.l-2||q[0]>b.r+2||q[1]<b.t-2||q[1]>b.b+2})})){
+var want=(s[1]+e[1])/2,lane=[want].concat(mid.map(function(b){return b.t-16}),mid.map(function(b){return b.b+16})).filter(function(y){
+return y>6&&mid.every(function(b){return y<b.t-9||y>b.b+9})}).sort(function(x,y){return Math.abs(x-want)-Math.abs(y-want)})[0];
+if(lane!==undefined){var l=Math.min.apply(0,mid.map(function(b){return b.l})),r=Math.max.apply(0,mid.map(function(b){return b.r})),
+from=o>0?l:r,to=o>0?r:l,h1=(from-s[0])/2,h2=(e[0]-to)/2;
+line.setAttribute('d','M'+s+'C'+[s[0]+h1,s[1]]+' '+[from-h1,lane]+' '+[from,lane]+'H'+to+'C'+[to+h2,lane]+' '+[e[0]-h2,e[1]]+' '+e);
+size=line.getTotalLength()}}
+var spot=steps.map(at).find(function(q){return free(q,10)&&spots.every(function(z){return Math.hypot(z[0]-q[0],z[1]-q[1])>21})})||
+steps.map(at).find(function(q){return free(q,10)})||at(.5);spots.push(spot);
+add(top.svg,'circle',{cx:spot[0],cy:spot[1],r:9.5});add(top.svg,'text',{x:spot[0],y:spot[1]}).textContent=n+1})}
+function draw(){root.querySelectorAll('.flow').forEach(flow);root.querySelectorAll('.map').forEach(map)}
+draw();if(document.fonts)document.fonts.ready.then(draw);
+if(window.ResizeObserver){var o=new ResizeObserver(draw);root.querySelectorAll('.flow,.map').forEach(function(e){o.observe(e)})}
+var tip;function hide(){if(tip){tip.remove();tip=null}}
+function show(e){hide();var t=e.target.closest&&e.target.closest('[data-tip]');if(!t)return;tip=document.createElement('div');
+tip.className='tip';tip.setAttribute('role','tooltip');tip.textContent=t.dataset.tip;root.appendChild(tip);
+var r=t.getBoundingClientRect(),w=tip.getBoundingClientRect();
+tip.style.left=Math.max(4,Math.min(r.left,document.documentElement.clientWidth-w.width-4))+window.scrollX+'px';
+tip.style.top=(r.top-w.height-6<0?r.bottom+6:r.top-w.height-6)+window.scrollY+'px'}
+root.addEventListener('mouseover',show);root.addEventListener('focusin',show);
+root.addEventListener('mouseout',hide);root.addEventListener('focusout',hide);
+var copy=root.querySelector('[data-copy]');if(copy)copy.addEventListener('click',function(){
+var area=document.createElement('textarea');area.value=copy.dataset.copy;root.appendChild(area);area.select();
+var done=false;try{done=document.execCommand('copy')}catch(x){}area.remove();
+copy.textContent=done?'คัดลอกแล้ว':'คัดลอกไม่ได้ ให้ลากเลือกข้อความแทน'});
+})();
+</script></body></html>

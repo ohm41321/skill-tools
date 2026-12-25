@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Discovery & Research"
+  short_description: "Understand a new project before you plan it"
+  default_prompt: "Use $project-discovery to explain what these documents ask for, research the options, and recommend one."
